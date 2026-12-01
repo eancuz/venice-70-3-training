@@ -115,6 +115,17 @@ textarea:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);ou
 .wk .c{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
 .wk .d{grid-column:2/4;font-size:12px;color:var(--muted);margin-top:-6px}
 .note{font-size:13px;color:var(--muted)}
+.cell.race{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.cell.race .n,.cell.race .s-race{color:var(--on-accent)}
+.cell .rl{font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1;margin-top:2px}
+.hz{display:grid;gap:6px;margin:8px 0 12px}
+.hz .r{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);border-left-width:5px;font-size:14px}
+.hz .z{font-family:var(--f-head);font-weight:700;font-size:18px}
+.hz .p{color:var(--muted);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.hz .b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;min-width:74px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:4px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.chip.key{border-color:var(--accent);font-weight:600}
 .num{border-top:1px solid var(--line);padding:10px 0}
 .num:first-of-type{border-top:0}
 .num .hd{display:flex;align-items:center;gap:8px;font-family:var(--f-head);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
@@ -164,7 +175,23 @@ textarea:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);ou
       <div class="ln">Now: <b>10 mi in 1:22:42</b> (8:10 /mi), avg HR <b>170</b> (Nov 21). 10K <b>48:41</b>, 5K <b>23:01</b>. Easy run Dec 1: 8:53 /mi at HR 120.</div>
       <div class="ln">Race: 13.1 mi in 2:00 = <b>~9:10 /mi</b></div>
       <div class="gap">Run is your strongest leg. The goal is holding pace after the bike.</div></div>
-    <p class="note" style="margin:10px 0 0">Heart rate: your highest reading in the 10-miler was 180. The plan's % targets use a max of 195. Strava uses its own zone settings, so its zone labels will not match the plan.</p>
+    <p class="note" style="margin:10px 0 0">Your 10-miler average of 170 was about 88% of your max. Your easy run average of 120 was about 62%.</p>
+  </div>
+
+  <div class="card">
+    <div class="kick" style="margin-bottom:2px">Heart rate cheat sheet · max 194 bpm</div>
+    <div class="hz">
+      <div class="r" style="border-left-color:var(--swim)"><span class="z">Z1</span><span>Recovery</span><span class="p">50-60%</span><span class="b">97-116</span></div>
+      <div class="r" style="border-left-color:var(--run)"><span class="z">Z2</span><span>Easy</span><span class="p">60-70%</span><span class="b">116-136</span></div>
+      <div class="r" style="border-left-color:var(--bike)"><span class="z">Z3</span><span>Moderate</span><span class="p">70-80%</span><span class="b">136-155</span></div>
+      <div class="r" style="border-left-color:var(--accent)"><span class="z">Z4</span><span>Hard</span><span class="p">80-90%</span><span class="b">155-175</span></div>
+      <div class="r" style="border-left-color:var(--ink)"><span class="z">Z5</span><span>Max effort</span><span class="p">90-100%</span><span class="b">175-194</span></div>
+    </div>
+    <div class="kick" style="margin-bottom:2px">Plan targets</div>
+    <div class="chips"><span class="chip key">70% = 136 bpm</span><span class="chip key">85% = 165 bpm</span><span class="chip key">85-87% = 165-169 bpm</span></div>
+    <div class="kick" style="margin-bottom:2px">Quick lookup</div>
+    <div class="chips"><span class="chip">60% = 116</span><span class="chip">65% = 126</span><span class="chip">70% = 136</span><span class="chip">75% = 146</span><span class="chip">80% = 155</span><span class="chip">85% = 165</span><span class="chip">87% = 169</span><span class="chip">90% = 175</span><span class="chip">95% = 184</span></div>
+    <p class="note" style="margin:0">Percentages are of your max of 194. Strava uses its own zone settings, so its zone labels will not match this chart.</p>
   </div>
 
   <div class="card">
@@ -214,8 +241,8 @@ var W=[
  {mb:["50:00","Last 20:00 at 85% HRM"],ms:"12x50m sprint w/ :10s rest",tr:"6",ws:"5x150m sprint w/ :20s rest",wb:"45:00",th:["40:00","w/ 10x 1:00 at 85-87% HRM sprinkled throughout"],fb:"50",fx:"Easy 10:00 run straight off the bike",sr:"11",ss:"2,100m"},
  {mb:["45:00","w/ 6x :90 sprinkled throughout"],ms:"16x50m sprint w/ :10s rest",tr:"6",ws:"8x100m sprint w/ :20s rest",wb:"45:00",th:["45:00","Last 15:00 at 85-87% HRM"],fb:"40",sr:"8",ss:"2,100m"}
 ];
-function hr(t){return t.replace(/85-87% HRM/g,"85-87% HRM (~166-170 bpm)").replace(/\b85% HRM/g,"85% HRM (~166 bpm)");}
-function tempo(x){return "70% HRM (~137 bpm), "+hr(x);}
+function hr(t){return t.replace(/85-87% HRM/g,"85-87% HRM (~165-169 bpm)").replace(/\b85% HRM/g,"85% HRM (~165 bpm)");}
+function tempo(x){return "70% HRM (~136 bpm), "+hr(x);}
 var PLAN={}; /* "yyyy-mm-dd" -> {week, sess:[{sp,ti,de}]} */
 function key(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
 function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
@@ -306,6 +333,7 @@ function renderCal(){
       if(st.n>0&&st.d===st.n){c+=" done"; ck='<svg class="i ck" viewBox="0 0 24 24" style="stroke-width:3">'+P.check+'</svg>';}
       else if(st.d>0) c+=" partial";
       icons=p.sess.map(function(s){return ic(s.sp,"s-"+s.sp);}).join("");
+      if(p.race){ c+=" race"; icons+='<span class="rl">70.3</span>'; }
     }
     if(k===TODAY) c+=" today";
     if(k===sel) c+=" sel";
