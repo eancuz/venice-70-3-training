@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-02.3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <title>Venice 70.3 Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -218,6 +218,7 @@ details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14p
   </div>
 
   <button class="btn theme" id="theme">Switch light / dark</button>
+  <div class="note" id="ver" style="text-align:center"></div>
 </div>
 
 <script>
@@ -460,6 +461,18 @@ $("theme").onclick=function(){
 };
 document.querySelectorAll(".num .hd").forEach(function(el){ el.innerHTML=el.innerHTML.replace("__SWIM__",ic("swim")).replace("__BIKE__",ic("bike")).replace("__RUN__",ic("run")); });
 renderLegend(); renderAll();
+/* self-update check (only in the hosted copy, which carries an app-version tag) */
+(function(){
+  var m=document.querySelector('meta[name="app-version"]'); if(!m) return;
+  var cur=m.getAttribute("content"); $("ver").textContent="Version "+cur;
+  if(location.protocol==="file:") return;
+  try{
+    fetch(location.pathname+"?chk="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+      var x=t.match(/name="app-version" content="([^"]+)"/);
+      if(x&&x[1]!==cur) location.replace(location.pathname+"?v="+encodeURIComponent(x[1]));
+    }).catch(function(){});
+  }catch(e){}
+})();
 })();
 </script>
 </body></html>
