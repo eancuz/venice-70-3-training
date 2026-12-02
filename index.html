@@ -126,6 +126,13 @@ textarea:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);ou
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:4px 10px;font-size:13px;font-variant-numeric:tabular-nums}
 .chip.key{border-color:var(--accent);font-weight:600}
+:root{--lift:#8E5BD0;--mob:#0E9AA7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--lift:#B58CF0;--mob:#3CC4CF}}
+:root[data-theme="dark"]{--lift:#B58CF0;--mob:#3CC4CF}
+.s-strength{color:var(--lift)}.s-mobility{color:var(--mob)}
+.cell.today .s-strength,.cell.today .s-mobility{filter:brightness(1.25)}
+details.prev{margin-top:4px;border-top:1px solid var(--line)}
+details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14px}
 .num{border-top:1px solid var(--line);padding:10px 0}
 .num:first-of-type{border-top:0}
 .num .hd{display:flex;align-items:center;gap:8px;font-family:var(--f-head);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
@@ -142,7 +149,7 @@ textarea:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);ou
   <div class="top">
     <div>
       <h1>Venice 70.3</h1>
-      <div class="sub">Training plan · Nov 30 – Jan 24</div>
+      <div class="sub">Aug 17 – Jan 24 · new 8-week plan from Nov 30</div>
     </div>
     <div class="count"><b id="days">–</b><span>days to race</span></div>
   </div>
@@ -195,7 +202,7 @@ textarea:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);ou
   </div>
 
   <div class="card">
-    <div class="kick" style="margin-bottom:4px">Weekly progress</div>
+    <div class="kick" style="margin-bottom:4px">Weekly progress · new 8-week plan</div>
     <div id="weeks"></div>
   </div>
 
@@ -223,10 +230,12 @@ var P={
  run:'<circle cx="14" cy="4.5" r="2"/><path d="M13 9l-3 4 3 2-1 5M13 9l3 3h3M10 13l-3 1"/>',
  rest:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
  race:'<path d="M5 3v18M5 4h12l-2 4 2 4H5"/>',
+ strength:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+ mobility:'<circle cx="12" cy="5" r="2"/><path d="M5 10c4 3 10 3 14 0M12 8v6M9 21l3-7 3 7"/>',
  check:'<path d="M5 12.5l4.5 4.5L19 7"/>'
 };
 function ic(n,cls){return '<svg class="i '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>';}
-var NAME={swim:'Swim',bike:'Bike',run:'Run',rest:'Rest',race:'Race'};
+var NAME={swim:'Swim',bike:'Bike',run:'Run',strength:'Strength',mobility:'Mobility',rest:'Rest',race:'Race'};
 
 /* ---------- plan ---------- */
 var START=new Date(2026,10,30), RACE=new Date(2027,3,24);
@@ -258,6 +267,11 @@ W.forEach(function(w,i){
   ];
   days.forEach(function(s,d){PLAN[key(addDays(START,i*7+d))]={week:i,sess:s};});
 });
+var START_OLD=new Date(2026,7,17);
+var OLD=[{"b":"Block 1: Aerobic Foundation & Time-In-Water","d":[["Water comfort and form.",[["swim","Swim 20 min","(Easy drills, 25m sets, pull buoy glides) + technique: bilateral breathing every 3 strokes"]]],["Strict Zone 2 HR control.",[["strength","Upper Body Strength Lift","Base: 3x12-15 reps, moderate load"],["run","Run 45 min","Zone 2 (HR 117-137; Est. 4.0-4.3 miles)"]]],["Water comfort & lower strength.",[["strength","Lower Body Strength Lift","Base: 3x12-15 reps, moderate load"],["swim","Swim 20 min","(Pull buoy, kicking drills, breathing resets) + technique: board kick set, steady flutter kick"]]],["Maintain 85-95 RPM cadence.",[["bike","Keiser Bike 60 min","Zone 2 (Est. 15-16 miles)"]]],["Aerobic base build.",[["run","Run 45 min","Zone 2 (HR 117-137; Est. 4.0-4.3 miles)"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Long aerobic endurance ride.",[["bike","Keiser Bike 90 min","Zone 2 (Est. 23-25 miles)"]]]]},{"b":"Block 1: Aerobic Foundation & Time-In-Water","d":[["Water time & mechanics.",[["swim","Swim 20 min","(Easy drills, 25m/50m sets w/ wall rest) + technique: board kick set, steady flutter kick"]]],["Zone 2 HR control.",[["strength","Upper Body Strength Lift","Base: 3x12-15 reps, moderate load"],["run","Run 50 min","Zone 2 (HR 117-137; Est. 4.5-4.8 miles)"]]],["Water time & lower strength.",[["strength","Lower Body Strength Lift","Base: 3x12-15 reps, moderate load"],["swim","Swim 20 min","(Pull buoy glides & breath control, + technique: catch-up drill, focus on front-quadrant timing)"]]],["High-cadence tempo spin.",[["bike","Keiser Bike 60 min","Zone 2 with 5x2 min Tempo Efforts (HR 137-156)"]]],["Aerobic base build.",[["run","Run 45 min","Zone 2 (HR 117-137; Est. 4.0-4.3 miles)"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Long aerobic endurance ride.",[["bike","Keiser Bike 1 hr","45 min Zone 2 (Est. 27-29 miles)"]]]]},{"b":"Block 1: Aerobic Foundation & Time-In-Water","d":[["Expand pool duration.",[["swim","Swim 25 min","(Drills, 25m/50m sets w/ 30s rest) + technique: catch-up drill, focus on front-quadrant timing"]]],["Zone 2 HR control.",[["strength","Upper Body Strength Lift","Base: 3x12-15 reps, moderate load"],["run","Run 55 min","Zone 2 (HR 117-137; Est. 5.0-5.3 miles)"]]],["Expand pool duration.",[["strength","Lower Body Strength Lift","Base: 3x12-15 reps, moderate load"],["swim","Swim 25 min","(Pull buoy & kicking drills) + technique: bilateral breathing every 3 strokes"]]],["Cadence stability at 90 RPM.",[["bike","Keiser Bike 60 min","Zone 2 (Est. 15-16 miles)"]]],["Aerobic base build.",[["run","Run 50 min","Zone 2 (HR 117-137; Est. 4.5-4.8 miles)"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["First brick workout.",[["bike","Keiser Bike 2 hrs Zone 2","(Est. 30-32 mi) + Immediate 10 min Zone 2 Transition Run"]]]]},{"b":"Recovery Week","d":[["Recovery week.",[["swim","Swim 15 min","Easy (Light glides & rests)"]]],["Recovery week.",[["strength","Upper Body Strength Lift","(Light) - Recovery: light load, maintain movement patterns"],["run","Run 35 min","Zone 2 (HR 117-137; Est. 3.0-3.3 miles)"]]],["Recovery week.",[["strength","Lower Body Strength Lift","(Light) - Recovery: light load, maintain movement patterns"],["swim","Swim 15 min","Easy (Light glides & rests)"]]],["Recovery week.",[["bike","Keiser Bike 45 min","Zone 2 (Est. 11-12 miles)"]]],["Recovery week.",[["run","Run 35 min","Zone 2 (HR 117-137; Est. 3.0-3.3 miles)"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Recovery week.",[["bike","Keiser Bike 75 min","Zone 2 (Est. 19-20 miles)"]]]]},{"b":"Block 2: Time Expansion","d":[["30-min pool target.",[["swim","Swim 30 min","(5m warmup, repeating 50m easy w/ 30s rest, 5m warmdown, + technique: bilateral breathing every 3 strokes)"]]],["1-Hour Zone 2 run milestone.",[["strength","Upper Body Strength Lift","Base: 3x12-15 reps, moderate load"],["run","Run 60 min","Zone 2 (HR 117-137; Est. 5.5-5.8 miles)"]]],["30-min pool target.",[["strength","Lower Body Strength Lift","Base: 3x12-15 reps, moderate load"],["swim","Swim 30 min","(5m warmup, repeating 50m easy w/ 30s rest, 5m warmdown, + technique: board kick set, steady flutter kick)"]]],["Smooth spin at 90 RPM.",[["bike","Keiser Bike 65 min","Zone 2 (Est. 16-17 miles)"]]],["Aerobic quality effort.",[["run","Run 50 min","Zone 2 including 15 min Zone 3 Tempo @ 8:15-8:30/mi (HR 137-156)"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Brick session.",[["bike","Keiser Bike 2h 15m Zone 2","(Est. 34-36 mi) + Immediate 15 min Zone 2 Run"]]]]},{"b":"Block 2: Time Expansion","d":[["Water comfort & volume.",[["swim","Swim 30 min","(5m warmup, repeating 50m sets w/ 30s rest, 5m warmdown, + technique: board kick set, steady flutter kick)"]]],["Turkey Trot prep: prime leg turnover for 10-mile race build.",[["strength","Upper Body Strength Lift","Base: 3x12-15 reps, moderate load"],["run","Run 60 min","Zone 2 (9:30-10:30/mi) + 4x20-sec strides"]]],["Water comfort & volume.",[["strength","Lower Body Strength Lift","Base: 3x12-15 reps, moderate load"],["swim","Swim 30 min","(5m warmup, repeating 50m sets w/ 30s rest, 5m warmdown, + technique: catch-up drill, focus on front-quadrant timing)"]]],["Build aerobic volume.",[["bike","Keiser Bike 70 min","Zone 2 (Est. 18-19 miles)"]]],["Aerobic base build.",[["run","Run 55 min","Zone 2 (HR 117-137; Est. 5.0-5.3 miles)"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Brick session.",[["bike","Keiser Bike 2h 30m Zone 2","(Est. 38-40 mi) + Immediate 15 min Zone 2 Run"]]]]},{"b":"Block 2: Time Expansion","d":[["Expand pool duration.",[["swim","Swim 35 min","(Drills & continuous 50m/100m easy efforts) + technique: catch-up drill, focus on front-quadrant timing"]]],["Zone 2 HR control.",[["strength","Upper Body Strength Lift","Base: 3x12-15 reps, moderate load"],["run","Run 65 min","Zone 2 (HR 117-137; Est. 6.0-6.3 miles)"]]],["Expand pool duration.",[["strength","Lower Body Strength Lift","Base: 3x12-15 reps, moderate load"],["swim","Swim 35 min","(Drills & continuous 50m/100m easy efforts) + technique: bilateral breathing every 3 strokes"]]],["Build aerobic volume.",[["bike","Keiser Bike 75 min","Zone 2 (Est. 19-20 miles)"]]],["Turkey Trot prep: extends time at 10-mile race pace.",[["run","Run 60 min","35 min Zone 2 + 15 min Zone 3 Tempo (8:15-9:00/mi) + 10 min Zone 2 cool-down"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Brick session.",[["bike","Keiser Bike 2h 45m Zone 2","(Est. 42-44 mi) + Immediate 20 min Zone 2 Run"]]]]},{"b":"Recovery Week","d":[["Swim-focus block: building continuous capacity toward the 30-min goal.",[["swim","Swim","10x2:00 steady effort, 20s rest (~24 min total swimming) + technique: bilateral breathing every 3 strokes"]]],["Recovery week.",[["strength","Upper Body Strength Lift","(Light) - Recovery: light load, maintain movement patterns"],["run","Run 40 min","Zone 2 (HR 117-137; Est. 3.5-3.8 miles)"]]],["Swim-focus block: secondary session, different stroke/pacing stimulus.",[["strength","Lower Body Strength Lift","(Light) - Recovery: light load, maintain movement patterns"],["swim","Swim","8x1:30 steady effort, 20s rest (~18 min total swimming)"]]],["Recovery week.",[["bike","Keiser Bike 40 min","Zone 2 (Est. 10-10 miles)"]]],["New 3rd swim day - low fatigue, pure stroke economy work.",[["swim","Swim 20 min","easy, technique only (focus: catch-up drill, front-quadrant timing)"],["run","Run 40 min","Zone 2 (HR 117-137; Est. 3.5-3.8 miles)"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Recovery week.",[["bike","Keiser Bike 90 min","Zone 2 (Est. 23-25 miles)"]]]]},{"b":"Block 3: Target Water Time & Benchmark","d":[["Swim-focus block: building continuous capacity toward the 30-min goal.",[["swim","Swim","9x2:15 steady effort, 20s rest (~24 min total swimming) + technique: catch-up drill, front-quadrant timing"]]],["Zone 2 HR control.",[["strength","Upper Body Strength Lift","Base: 3x12-15 reps, moderate load"],["run","Run 70 min","Zone 2 (HR 117-137; Est. 6.5-6.8 miles)"]]],["Swim-focus block: secondary session, different stroke/pacing stimulus.",[["strength","Lower Body Strength Lift","Base: 3x12-15 reps, moderate load"],["swim","Swim","7x2:00 steady effort, 20s rest (~18 min total swimming)"]]],["Build aerobic volume.",[["bike","Keiser Bike 55 min","Zone 2 (Est. 14-15 miles)"]]],["New 3rd swim day - low fatigue, pure stroke economy work.",[["swim","Swim 20 min","easy, technique only (focus: sighting - lift eyes every 6-8 strokes)"],["run","Run 60 min","35 min Zone 2 + 20 min Zone 3 Tempo (8:15-9:00/mi) + 5 min Zone 2 cool-down"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["3-Hour bike milestone.",[["bike","Keiser Bike 3 hrs Zone 2","(Est. 46-48 mi) + Immediate 20 min Zone 2 Run"]]]]},{"b":"Block 3: Target Water Time & Benchmark","d":[["Swim-focus block: building continuous capacity toward the 30-min goal.",[["swim","Swim","8x2:30 steady effort, 20s rest (~23 min total swimming) + technique: sighting - lift eyes every 6-8 strokes"]]],["Zone 2 HR control.",[["strength","Upper Body Strength Lift","Base: 3x12-15 reps, moderate load"],["run","Run 75 min","Zone 2 (HR 117-137; Est. 7.0-7.3 miles)"]]],["Swim-focus block: secondary session, different stroke/pacing stimulus.",[["strength","Lower Body Strength Lift","Base: 3x12-15 reps, moderate load"],["swim","Swim","7x2:00 steady effort, 15s rest (~18 min total swimming)"]]],["Build aerobic volume.",[["bike","Keiser Bike 60 min","Zone 2 (Est. 15-16 miles)"]]],["New 3rd swim day - low fatigue, pure stroke economy work.",[["swim","Swim 20 min","easy, technique only (focus: kick set, steady flutter kick)"],["run","Run 60 min","Zone 2 including 15 min Zone 3 Tempo @ 8:15-8:30/mi (HR 137-156)"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Heavy brick session.",[["bike","Keiser Bike 3h 15m Zone 2","(Est. 50-52 mi) + Immediate 25 min Zone 2 Run"]]]]},{"b":"Block 3: Target Water Time & Benchmark","d":[["Time-in-water goal achieved - swim focus now shifts to speed and race distance.",[["swim","Swim","1 mile (1,609m) continuous - COMPLETED Oct 26 in 37:00 (2:18/100m). Goal achieved."]]],["Peak endurance run before the Turkey Trot - keep HR locked in Zone 2 (117-137 bpm).",[["strength","Upper Body Strength Lift","Base: 3x12-15 reps, moderate load"],["run","Run 80 min","Zone 2 (HR 117-137; Est. 7.5-7.8 miles)"]]],["Swim-focus block: secondary session, different stroke/pacing stimulus.",[["strength","Lower Body Strength Lift","Base: 3x12-15 reps, moderate load"],["swim","Swim","6x2:30 steady effort, 15s rest (~18 min total swimming)"]]],["Build aerobic volume.",[["bike","Keiser Bike 60 min","Zone 2 (Est. 15-16 miles)"]]],["Goal-pace rehearsal for the Turkey Trot - the pace should feel controlled, not a race.",[["swim","Swim 20 min","easy (moving time), technique only (focus: bilateral breathing every 3 strokes)"],["run","Run 60 min","15 min Zone 2 warm-up + 3x10 min @ 8:15-8:20/mi (Turkey Trot goal pace, 3 min easy jog between) + 12 min Zone 2 cool-down"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Heavy brick session.",[["bike","Keiser Bike 3h 30m Zone 2","(Est. 54-56 mi) + Immediate 25 min Zone 2 Run"]]]]},{"b":"Reset Week","d":[["Time-trial day - sets your CSS pace for the rest of the program.",[["run","CSS TEST","400m warm-up, 4x50m drill, 400m all-out time trial, 200m easy, 200m all-out time trial, 200m cool-down (1,600m, ~35 min moving). CSS pace = (400m time - 200m time) / 2 per 100m. Log both times - every CSS set below uses it."]]],["Reset week.",[["strength","Upper Body Strength Lift","Recovery: light load, maintain movement patterns"],["run","Run 45 min","Zone 2 (HR 117-137; Est. 4.0-4.3 miles)"]]],["Recovery-week swim: easy volume, keep the feel for the water.",[["strength","Lower Body Strength Lift","Recovery: light load, maintain movement patterns"],["swim","Swim 1,000m (~22 min","moving): technique only, 6x25m fast with full rest - recover from Monday's test"]]],["Reset week.",[["bike","Keiser Bike 45 min","Zone 2 (Est. 11-12 miles)"]]],["Reset week - easy aerobic running plus strides to keep the legs quick.",[["swim","Swim 20 min","easy (moving time), technique only (focus: catch-up drill, front-quadrant timing)"],["run","Run 40 min","Zone 2 (HR 117-137; Est. 3.5-3.8 miles) + 4x20-sec strides"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Reset week.",[["bike","Keiser Bike 2 hrs Zone 2","(Est. 30-32 mi) + Immediate 15 min Zone 2 Run"]]]]},{"b":"Block 4: Strength & Distance Conversion","d":[["Speed / threshold day: CSS and race-pace work to close the gap to 2:04/100m.",[["swim","Swim 1,500m (~35 min","moving): 300m warm-up, 4x50m drill (catch-up / fingertip drag), 8x100m @ CSS pace, 15s rest, 200m cool-down"]]],["Zone 2 HR control.",[["strength","Upper Body Strength Lift","Build: 4x8-10 reps, progressive load"],["run","Run 60 min","Zone 2 (HR 117-137; Est. 5.8-6.0 miles)"]]],["Distance day: build toward a continuous 1.2 mi (1,931m) at race pace.",[["strength","Lower Body Strength Lift","Build: 4x8-10 reps, progressive load"],["swim","Swim 2,000m (~45 min","moving): 200m warm-up, 1,600m (1 mile) continuous steady - hold 2:15/100m or better, 200m cool-down"]]],["Power intervals & cadence.",[["bike","Road Bike / Keiser 75 min","Zone 2/Zone 3 Power Intervals"]]],["Final key workout before the Turkey Trot - run the race effort, then stop.",[["swim","Swim 20 min","easy (moving time), technique only (focus: sighting - lift eyes every 6-8 strokes)"],["run","Run 50 min","15 min Zone 2 + 4 miles @ 8:10-8:20/mi (10-mile race-pace block) + 10 min Zone 2 cool-down"]]],["Complete rest day.",[["mobility","Mobility / Yoga 25 min",""]]],["Fueling practice (60g carbs/hr).",[["bike","Long Outdoor Bike 3 hrs Zone 2","(Est. 48-51 mi) + Immediate 30 min Zone 2 Run"]]]]},{"b":"Block 4: Strength & Distance Conversion - Turkey Trot Race Week","d":[["Speed day - last quality swim before travel.",[["swim","Swim 1,500 yds","(~32 min moving): 200 yd warm-up, 9x100 yd @ CSS pace w/ 20s rest, 400 yd cool-down"]]],["Short sharpener - reduced volume so the legs are fresh for race day and Thursday's 7am flight.",[["strength","Upper Body Strength Lift","Build: 4x8-10 reps, progressive load"],["run","Run 40 min","15 min Zone 2 + 3x3 min @ 8:10-8:15/mi (2 min easy between) + 4x100m strides"]]],["Easy swim - keep it light before Thursday's flight.",[["strength","Lower Body Strength Lift","Build: 4x8-10 reps, progressive load"],["swim","Swim 1,200 yds","(~26 min moving): easy technique + 6x50 yd fast, full rest"]]],["Full rest day - traveling to Kansas.",[["run","Travel Day","flight departs 7am"],["run","In transit",""]]],["Rest and recover from the long travel day and time-zone change.",[["run","Rest, hydrate, light stretch only",""]]],["Race day. Miles 1-3 controlled at 8:20-8:25/mi, miles 4-7 settle at 8:10-8:15/mi, miles 8-10 run by feel at 8:00-8:10/mi if strong (HR 156-176 is Zone 4). Recent training: 8 mi @ 8:18, 6 mi @ 8:04.",[["run","TURKEY TROT","10-Mile Race"],["run","Rest / Recovery","(compression, walk, refuel)"]]],["Easy spin to flush the legs after Saturday's race - no pace or HR targets, just movement.",[["run","Recovery Spin 30-40 min","Zone 1-2 (easy, flat terrain)"]]]]},{"b":"Block 4: Template Transition (Post Turkey Trot)","d":[["Speed / threshold day: CSS and race-pace work to close the gap to 1:53/100 yd.",[["strength","Full-Body Strength Lift","Build: 3x8-10 reps, moderate load (45-60 min)"],["swim","Swim 2,000 yds","(~45 min moving): 400 yd warm-up, 4x50 yd drill (catch-up / fingertip drag), 6x200 yd steady, 20s rest, 200 yd cool-down"]]],["Easy day: the Turkey Trot effort is behind you.",[["run","Easy Run 35 min","Zone 2 (HR 117-137) - post-race recovery, no intensity"],["bike","Easy Bike 45 min","Zone 1-2 (HR 98-137), cadence 90+"]]],["Distance day: build toward a continuous 1.2 mi (2,112 yd) at race pace.",[["mobility","Mobility 15 min",""],["swim","Swim 2,000 yds","(~45 min moving): 300 yd warm-up, 1,500 yd continuous steady, 200 yd cool-down"]]],["Hard bike intervals, then a short easy run to shake out the legs.",[["bike","Hard Bike 60 min","10 min warm-up + 4x4 min @ Zone 4 (HR 156-176), 3 min easy + cool-down"],["run","Easy Run 30 min","Zone 2 (HR 117-137)"]]],["Technique + aerobic swim: stroke economy first, then steady aerobic volume.",[["mobility","Mobility 15 min",""],["swim","Swim 1,800 yds","(~40 min moving): 300 yd warm-up, 8x50 yd technique drills (focus: bilateral breathing every 3 strokes), 900 yd aerobic swim w/ pull buoy and kick, Zone 2, 200 yd cool-down"]]],["Long ride + brick run - practice fueling (60-90g carbs/hr).",[["bike","Long Bike 150 min","Zone 2 (Est. 42-45 miles)"],["run","Brick Run 15 min","easy, Zone 2 - straight off the bike"]]],["Long run - run easy, finish feeling like you could do more. Week total about 9.8 hrs.",[["run","Long Run 70 min","Zone 2 (HR 117-137; Est. 7.0-7.4 miles)"]]]]}];
+OLD.forEach(function(w,i){ w.d.forEach(function(day,j){
+  PLAN[key(addDays(START_OLD,i*7+j))]={week:-2,prev:true,pw:i+1,block:w.b,focus:day[0],sess:day[1].map(function(x){return {sp:x[0],ti:x[1],de:x[2]};})};
+}); });
 var RACEKEY=key(RACE);
 PLAN[RACEKEY]={week:-1,race:true,sess:[{sp:"race",ti:"IRONMAN 70.3 Venice",de:"1.2 mi swim, 56 mi bike, 13.1 mi run. Goal: sub-6 hours."}]};
 var LASTPLAN=key(addDays(START,55));
@@ -279,6 +293,13 @@ function save(){ mem=S; try{localStorage.setItem(KEY,JSON.stringify(S));return t
   if(!S.actual["2026-12-01"]) S.actual["2026-12-01"]="Strava: 5.01 mi, 8:53 /mi, avg HR 120 (max 138).";
   save(); try{localStorage.setItem(KEY+".seed1","1");}catch(e){}
 })();
+/* one-time: previous program (Aug 17 - Nov 29) was fully checked off in the old sheet */
+(function(){
+  var f=false; try{f=localStorage.getItem(KEY+".seed2")==="1";}catch(e){}
+  if(f) return;
+  Object.keys(PLAN).forEach(function(k){ var p=PLAN[k]; if(!p.prev) return; p.sess.forEach(function(x,i){ if(x.sp!=="rest"&&x.sp!=="race") S.done[k+"#"+i]=true; }); });
+  save(); try{localStorage.setItem(KEY+".seed2","1");}catch(e){}
+})();
 
 /* ---------- helpers ---------- */
 var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -295,7 +316,7 @@ function dayStats(k){
 var today=new Date(), TODAY=key(today);
 var sel=(PLAN[TODAY]?TODAY:(TODAY<key(START)?key(START):(TODAY>LASTPLAN?LASTPLAN:TODAY)));
 var vm=new Date(parseInt(sel.slice(0,4),10),parseInt(sel.slice(5,7),10)-1,1);
-var MIN=new Date(2026,10,1), MAX=new Date(2027,3,1);
+var MIN=new Date(2026,7,1), MAX=new Date(2027,3,1);
 
 /* ---------- render ---------- */
 function totals(){
@@ -306,9 +327,10 @@ function renderSum(){
   var t=totals(), pct=t.n?Math.round(100*t.d/t.n):0, C=2*Math.PI*26;
   var p=PLAN[sel], wi=p&&p.week>=0?p.week:-1, line="";
   if(wi>=0){var ws=weekStats(wi); line="Week "+(wi+1)+" of 8: "+ws.d+" of "+ws.n+" sessions done";}
-  else line="Plan runs Nov 30 – Jan 24";
+  else if(p&&p.prev) line="Previous program, week "+p.pw+" of 15";
+  else line="New plan runs Nov 30 – Jan 24";
   $("sum").innerHTML='<div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--done)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct/100))+'"/></svg><div class="t">'+pct+'%</div></div>'+
-    '<div class="txt"><div class="big">'+t.d+' of '+t.n+' sessions</div><div class="small">'+esc(line)+'</div></div>';
+    '<div class="txt"><div class="big">'+t.d+' of '+t.n+' new-plan sessions</div><div class="small">'+esc(line)+'</div></div>';
   var dd=Math.ceil((new Date(RACE.getFullYear(),RACE.getMonth(),RACE.getDate())-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5);
   $("days").textContent=dd>0?dd:(dd===0?"Today":"Done");
 }
@@ -316,7 +338,7 @@ function weekStats(i){
   var n=0,d=0; for(var j=0;j<7;j++){var s=dayStats(key(addDays(START,i*7+j))); n+=s.n; d+=s.d;} return {n:n,d:d};
 }
 function renderLegend(){
-  $("legend").innerHTML=["swim","bike","run","rest"].map(function(s){return '<span class="s-'+s+'">'+ic(s)+'<span style="color:var(--muted)">'+NAME[s]+'</span></span>';}).join("")+
+  $("legend").innerHTML=["swim","bike","run","strength","mobility","rest"].map(function(s){return '<span class="s-'+s+'">'+ic(s)+'<span style="color:var(--muted)">'+NAME[s]+'</span></span>';}).join("")+
    '<span class="s-race">'+ic("race")+'<span style="color:var(--muted)">Race day</span></span>';
 }
 function renderCal(){
@@ -343,13 +365,15 @@ function renderCal(){
 }
 function renderDetail(){
   var k=sel, dt=new Date(parseInt(k.slice(0,4),10),parseInt(k.slice(5,7),10)-1,parseInt(k.slice(8),10)), p=PLAN[k];
-  var head='<div class="day-h"><div><div class="kick">'+DOW[dt.getDay()]+' · '+MONTHS[dt.getMonth()]+' '+dt.getDate()+'</div><h2>'+(p?(p.race?"Race day":esc(BLOCKS[p.week])):"Not planned yet")+'</h2></div>';
+  var head='<div class="day-h"><div><div class="kick">'+DOW[dt.getDay()]+' · '+MONTHS[dt.getMonth()]+' '+dt.getDate()+'</div><h2>'+(p?(p.race?"Race day":esc(p.prev?p.block:BLOCKS[p.week])):"Not planned yet")+'</h2></div>';
   if(p&&p.week>=0) head+='<span class="pill'+(p.week===3?' rec':'')+'">Week '+(p.week+1)+'</span>';
+  else if(p&&p.prev) head+='<span class="pill">Prev. wk '+p.pw+'</span>';
   head+='</div>';
   var h=head;
   if(!p){
     h+='<p class="empty">This day is not in the plan yet. Your coach will extend the program to race day on April 24. You can still add notes below.</p>';
   }else{
+    if(p.focus) h+='<p class="note" style="margin:0 0 10px">Coach focus: '+esc(p.focus)+'</p>';
     p.sess.forEach(function(s,i){
       var checkable=!(s.sp==="rest"||s.sp==="race"), on=!!S.done[sessKey(k,i)];
       h+='<button class="sess'+(on?' on':'')+'" '+(checkable?'data-i="'+i+'" aria-pressed="'+on+'"':'disabled')+'>'+
@@ -365,12 +389,18 @@ function renderDetail(){
   h+='<div class="saved" id="sv"></div>';
   $("detail").innerHTML=h;
 }
+function weekStatsAt(s0){ var n=0,d=0; for(var j=0;j<7;j++){var x=dayStats(key(addDays(s0,j))); n+=x.n; d+=x.d;} return {n:n,d:d}; }
+function wkRow(i,s0,block){
+  var x=weekStatsAt(s0), b=addDays(s0,6);
+  var lab=MONTHS[s0.getMonth()].slice(0,3)+" "+s0.getDate()+" – "+MONTHS[b.getMonth()].slice(0,3)+" "+b.getDate();
+  return '<button class="wk" data-k="'+key(s0)+'"><span class="w">Week '+(i+1)+'</span><span class="bar"><i style="width:'+(x.n?100*x.d/x.n:0)+'%"></i></span><span class="c">'+x.d+'/'+x.n+'</span><span class="d">'+lab+' · '+esc(block)+'</span></button>';
+}
 function renderWeeks(){
-  $("weeks").innerHTML=W.map(function(w,i){
-    var s=weekStats(i), a=addDays(START,i*7), b=addDays(a,6);
-    var lab=MONTHS[a.getMonth()].slice(0,3)+" "+a.getDate()+" – "+MONTHS[b.getMonth()].slice(0,3)+" "+b.getDate();
-    return '<button class="wk" data-w="'+i+'"><span class="w">Week '+(i+1)+'</span><span class="bar"><i style="width:'+(s.n?100*s.d/s.n:0)+'%"></i></span><span class="c">'+s.d+'/'+s.n+'</span><span class="d">'+lab+' · '+esc(BLOCKS[i])+'</span></button>';
-  }).join("");
+  var old=$("weeks").querySelector("details.prev"), wasOpen=!!(old&&old.open);
+  var h=W.map(function(w,i){return wkRow(i,addDays(START,i*7),BLOCKS[i]);}).join("");
+  var ph="",pd=0,pn=0;
+  OLD.forEach(function(w,i){ var s0=addDays(START_OLD,i*7), x=weekStatsAt(s0); pd+=x.d; pn+=x.n; ph+=wkRow(i,s0,w.b); });
+  $("weeks").innerHTML=h+'<details class="prev"'+(wasOpen?' open':'')+'><summary>Previous program · Aug 17 – Nov 29 · '+pd+'/'+pn+' sessions</summary>'+ph+'</details>';
 }
 function renderAll(){renderSum();renderCal();renderDetail();renderWeeks();}
 
@@ -388,9 +418,9 @@ document.addEventListener("click",function(e){
     p.sess.forEach(function(s,i){ if(s.sp==="rest"||s.sp==="race") return; var kk=sessKey(sel,i); if(setOn) S.done[kk]=true; else delete S.done[kk]; });
     save(); renderAll(); return;
   }
-  if(t.dataset.w!==undefined){
-    var w=parseInt(t.dataset.w,10), cand=key(addDays(START,w*7)); sel=cand;
-    var d=addDays(START,w*7); vm=new Date(d.getFullYear(),d.getMonth(),1); renderAll(); window.scrollTo({top:0,behavior:"smooth"}); return;
+  if(t.classList.contains("wk")&&t.dataset.k){
+    sel=t.dataset.k; vm=new Date(parseInt(sel.slice(0,4),10),parseInt(sel.slice(5,7),10)-1,1);
+    renderAll(); window.scrollTo({top:0,behavior:"smooth"}); return;
   }
 });
 $("prev").onclick=function(){ if(vm>MIN){vm=new Date(vm.getFullYear(),vm.getMonth()-1,1); renderCal();} };
