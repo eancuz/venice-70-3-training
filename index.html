@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sum{display:flex;align-items:center;gap:14px}
 .ring{width:64px;height:64px;flex:none;position:relative}
 .ring svg{width:64px;height:64px;transform:rotate(-90deg)}
-.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-head);font-size:20px;font-weight:700}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-head);font-size:17px;font-weight:700}
 .sum .txt{min-width:0}
 .sum .big{font-family:var(--f-head);font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
 .sum .small{color:var(--muted);font-size:13px}
@@ -300,6 +300,13 @@ function save(){ mem=S; try{localStorage.setItem(KEY,JSON.stringify(S));return t
   Object.keys(PLAN).forEach(function(k){ var p=PLAN[k]; if(!p.prev) return; p.sess.forEach(function(x,i){ if(x.sp!=="rest"&&x.sp!=="race") S.done[k+"#"+i]=true; }); });
   save(); try{localStorage.setItem(KEY+".seed2","1");}catch(e){}
 })();
+/* one-time: also check the old program's rest days (every day was checked in the old sheet) */
+(function(){
+  var f=false; try{f=localStorage.getItem(KEY+".seed3")==="1";}catch(e){}
+  if(f) return;
+  Object.keys(PLAN).forEach(function(k){ var p=PLAN[k]; if(!p.prev) return; p.sess.forEach(function(x,i){ S.done[k+"#"+i]=true; }); });
+  save(); try{localStorage.setItem(KEY+".seed3","1");}catch(e){}
+})();
 
 /* ---------- helpers ---------- */
 var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -310,7 +317,7 @@ function sessKey(k,i){return k+"#"+i;}
 function dayStats(k){
   var p=PLAN[k]; if(!p) return {n:0,d:0};
   var n=0,d=0;
-  p.sess.forEach(function(s,i){ if(s.sp==="rest"||s.sp==="race") return; n++; if(S.done[sessKey(k,i)]) d++; });
+  p.sess.forEach(function(s,i){ n++; if(S.done[sessKey(k,i)]) d++; });
   return {n:n,d:d};
 }
 var today=new Date(), TODAY=key(today);
@@ -323,14 +330,21 @@ function totals(){
   var n=0,d=0; Object.keys(PLAN).forEach(function(k){ if(PLAN[k].week<0) return; var s=dayStats(k); n+=s.n; d+=s.d; });
   return {n:n,d:d};
 }
+function overall(){
+  var n=0,d=0;
+  for(var x=new Date(START_OLD.getFullYear(),START_OLD.getMonth(),START_OLD.getDate()); key(x)<=RACEKEY; x=addDays(x,1)){
+    n++; var st=dayStats(key(x)); if(st.n>0&&st.d===st.n) d++;
+  }
+  return {n:n,d:d};
+}
 function renderSum(){
-  var t=totals(), pct=t.n?Math.round(100*t.d/t.n):0, C=2*Math.PI*26;
-  var p=PLAN[sel], wi=p&&p.week>=0?p.week:-1, line="";
-  if(wi>=0){var ws=weekStats(wi); line="Week "+(wi+1)+" of 8: "+ws.d+" of "+ws.n+" sessions done";}
+  var t=overall(), pct=t.n?Math.round(1000*t.d/t.n)/10:0, C=2*Math.PI*26;
+  var p=PLAN[sel], line="";
+  if(p&&p.week>=0){var ws=weekStatsAt(addDays(START,p.week*7)); line="Week "+(p.week+1)+" of 8: "+ws.d+" of 7 days complete";}
   else if(p&&p.prev) line="Previous program, week "+p.pw+" of 15";
-  else line="New plan runs Nov 30 – Jan 24";
+  else line="Unplanned days count once your coach adds them";
   $("sum").innerHTML='<div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--done)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct/100))+'"/></svg><div class="t">'+pct+'%</div></div>'+
-    '<div class="txt"><div class="big">'+t.d+' of '+t.n+' new-plan sessions</div><div class="small">'+esc(line)+'</div></div>';
+    '<div class="txt"><div class="big">'+t.d+' of '+t.n+' days complete</div><div class="small">Aug 17 to race day. A day counts when all its workouts are checked. '+esc(line)+'</div></div>';
   var dd=Math.ceil((new Date(RACE.getFullYear(),RACE.getMonth(),RACE.getDate())-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5);
   $("days").textContent=dd>0?dd:(dd===0?"Today":"Done");
 }
@@ -375,7 +389,7 @@ function renderDetail(){
   }else{
     if(p.focus) h+='<p class="note" style="margin:0 0 10px">Coach focus: '+esc(p.focus)+'</p>';
     p.sess.forEach(function(s,i){
-      var checkable=!(s.sp==="rest"||s.sp==="race"), on=!!S.done[sessKey(k,i)];
+      var checkable=true, on=!!S.done[sessKey(k,i)];
       h+='<button class="sess'+(on?' on':'')+'" '+(checkable?'data-i="'+i+'" aria-pressed="'+on+'"':'disabled')+'>'+
         '<span class="sp s-'+s.sp+'">'+ic(s.sp)+'</span>'+
         '<span class="body"><div class="ti">'+esc(s.ti)+'</div><div class="de">'+esc(s.de)+'</div></span>'+
@@ -389,7 +403,7 @@ function renderDetail(){
   h+='<div class="saved" id="sv"></div>';
   $("detail").innerHTML=h;
 }
-function weekStatsAt(s0){ var n=0,d=0; for(var j=0;j<7;j++){var x=dayStats(key(addDays(s0,j))); n+=x.n; d+=x.d;} return {n:n,d:d}; }
+function weekStatsAt(s0){ var d=0; for(var j=0;j<7;j++){var x=dayStats(key(addDays(s0,j))); if(x.n>0&&x.d===x.n) d++;} return {n:7,d:d}; }
 function wkRow(i,s0,block){
   var x=weekStatsAt(s0), b=addDays(s0,6);
   var lab=MONTHS[s0.getMonth()].slice(0,3)+" "+s0.getDate()+" – "+MONTHS[b.getMonth()].slice(0,3)+" "+b.getDate();
@@ -400,7 +414,7 @@ function renderWeeks(){
   var h=W.map(function(w,i){return wkRow(i,addDays(START,i*7),BLOCKS[i]);}).join("");
   var ph="",pd=0,pn=0;
   OLD.forEach(function(w,i){ var s0=addDays(START_OLD,i*7), x=weekStatsAt(s0); pd+=x.d; pn+=x.n; ph+=wkRow(i,s0,w.b); });
-  $("weeks").innerHTML=h+'<details class="prev"'+(wasOpen?' open':'')+'><summary>Previous program · Aug 17 – Nov 29 · '+pd+'/'+pn+' sessions</summary>'+ph+'</details>';
+  $("weeks").innerHTML=h+'<details class="prev"'+(wasOpen?' open':'')+'><summary>Previous program · Aug 17 – Nov 29 · '+pd+'/'+pn+' days</summary>'+ph+'</details>';
 }
 function renderAll(){renderSum();renderCal();renderDetail();renderWeeks();}
 
@@ -415,7 +429,7 @@ document.addEventListener("click",function(e){
   }
   if(t.id==="all"){
     var p=PLAN[sel], st=dayStats(sel), setOn=st.d<st.n;
-    p.sess.forEach(function(s,i){ if(s.sp==="rest"||s.sp==="race") return; var kk=sessKey(sel,i); if(setOn) S.done[kk]=true; else delete S.done[kk]; });
+    p.sess.forEach(function(s,i){ var kk=sessKey(sel,i); if(setOn) S.done[kk]=true; else delete S.done[kk]; });
     save(); renderAll(); return;
   }
   if(t.classList.contains("wk")&&t.dataset.k){
