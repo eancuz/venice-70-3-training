@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-17.1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-17.2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <title>Venice 70.3 Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -308,11 +308,10 @@ function save(){ mem=S; try{localStorage.setItem(KEY,JSON.stringify(S));return t
   Object.keys(PLAN).forEach(function(k){ var p=PLAN[k]; if(!p.prev) return; p.sess.forEach(function(x,i){ S.done[k+"#"+i]=true; }); });
   save(); try{localStorage.setItem(KEY+".seed3","1");}catch(e){}
 })();
-/* one-time (Dec 17): match Strava activities to the new plan. Never unchecks; notes only fill empty boxes. */
+/* one-time cleanup: remove the auto-notes added by the Dec 17 Strava refresh (only if still unchanged). Your own notes and checks are never touched. */
 (function(){
-  var f=false; try{f=localStorage.getItem(KEY+".seed4")==="1";}catch(e){}
+  var f=false; try{f=localStorage.getItem(KEY+".seed5")==="1";}catch(e){}
   if(f) return;
-  ["2026-12-02#0","2026-12-02#1","2026-12-03#0","2026-12-04#0","2026-12-05#0","2026-12-05#1","2026-12-07#0","2026-12-14#0","2026-12-14#1","2026-12-15#0","2026-12-16#1","2026-12-17#0"].forEach(function(k){ S.done[k]=true; });
   var N={
    "2026-12-02":"Strava: swim 164 yd (watch missed about 200 m, you did 4x100 m). Easy bike 40:16.",
    "2026-12-03":"Strava: run 3.93 mi in 40:01 (10:10 /mi).",
@@ -331,8 +330,8 @@ function save(){ mem=S; try{localStorage.setItem(KEY,JSON.stringify(S));return t
    "2026-12-16":"Strava: bike 45:02. Swim 301 yd vs planned 6x100 m, so the swim is not checked.",
    "2026-12-17":"Strava: run 4.29 mi in 45:01 (10:29 /mi), avg HR 131."
   };
-  Object.keys(N).forEach(function(k){ if(!S.actual[k]) S.actual[k]=N[k]; });
-  save(); try{localStorage.setItem(KEY+".seed4","1");}catch(e){}
+  Object.keys(N).forEach(function(k){ if(S.actual[k]===N[k]) delete S.actual[k]; });
+  save(); try{localStorage.setItem(KEY+".seed5","1");}catch(e){}
 })();
 
 /* ---------- helpers ---------- */
