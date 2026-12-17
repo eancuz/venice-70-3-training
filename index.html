@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-02.3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-17.1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <title>Venice 70.3 Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -169,17 +169,17 @@ details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14p
   <div class="card" id="detail"></div>
 
   <div class="card">
-    <div class="kick" style="margin-bottom:4px">My numbers · from Strava, Dec 1</div>
+    <div class="kick" style="margin-bottom:4px">My numbers · from Strava, Dec 17</div>
     <div class="num"><div class="hd s-swim">__SWIM__<span style="color:var(--ink)">Swim</span></div>
-      <div class="ln">Now: <b>1,825 yd in 37:44</b> at <b>2:04 /100yd</b> (Nov 25). Longest: 2,187 yd in 47:47 (Nov 11).</div>
+      <div class="ln">Now: steady 1,000 m swims at <b>2:03-2:04 /100yd</b> (Dec 6, Dec 13). Best long swim: <b>1,825 yd in 37:44</b> (Nov 25). Longest: 2,187 yd in 47:47 (Nov 11). 100 m sprints: about <b>1:45 /100yd</b> (Dec 14).</div>
       <div class="ln">Race: 2,112 yd in 40:00 = <b>1:54 /100yd</b></div>
       <div class="gap">Gap: about 10 sec per 100 yd faster</div></div>
     <div class="num"><div class="hd s-bike">__BIKE__<span style="color:var(--ink)">Bike</span></div>
-      <div class="ln">Now: <b>41 mi trainer ride, 2:30</b>, avg <b>110 W</b>, avg HR <b>142</b> (Sep 27). Strava's FTP is an estimate: 123 W.</div>
+      <div class="ln">Now: <b>25 mi trainer ride in 1:29:03</b> (16.8 mph), avg <b>117 W</b>, avg HR <b>143</b> (Dec 4). Longest: 41 mi in 2:30 (Sep 27). Best 1-hour power: 121 W. Strava's FTP is an estimate: 123 W.</div>
       <div class="ln">Race: 56 mi in 3:05 = <b>18.2 mph</b></div>
       <div class="gap">Biggest gap. Trainer speed is not road speed, so treat it as a rough guide.</div></div>
     <div class="num"><div class="hd s-run">__RUN__<span style="color:var(--ink)">Run</span></div>
-      <div class="ln">Now: <b>10 mi in 1:22:42</b> (8:10 /mi), avg HR <b>170</b> (Nov 21). 10K <b>48:41</b>, 5K <b>23:01</b>. Easy run Dec 1: 8:53 /mi at HR 120.</div>
+      <div class="ln">Now: <b>10 mi in 1:22:42</b> (8:10 /mi), avg HR <b>170</b> (Nov 21). 10K <b>48:41</b>, 5K <b>23:01</b>. Recent: 5 mi at 8:13 /mi, avg HR 154 (Dec 12). 2 mi in 13:59 (Dec 10). Easy runs: 8:53-10:29 /mi at HR 120-131.</div>
       <div class="ln">Race: 13.1 mi in 2:00 = <b>~9:10 /mi</b></div>
       <div class="gap">Run is your strongest leg. The goal is holding pace after the bike.</div></div>
     <p class="note" style="margin:10px 0 0">Your 10-miler average of 170 was about 88% of your max. Your easy run average of 120 was about 62%.</p>
@@ -307,6 +307,32 @@ function save(){ mem=S; try{localStorage.setItem(KEY,JSON.stringify(S));return t
   if(f) return;
   Object.keys(PLAN).forEach(function(k){ var p=PLAN[k]; if(!p.prev) return; p.sess.forEach(function(x,i){ S.done[k+"#"+i]=true; }); });
   save(); try{localStorage.setItem(KEY+".seed3","1");}catch(e){}
+})();
+/* one-time (Dec 17): match Strava activities to the new plan. Never unchecks; notes only fill empty boxes. */
+(function(){
+  var f=false; try{f=localStorage.getItem(KEY+".seed4")==="1";}catch(e){}
+  if(f) return;
+  ["2026-12-02#0","2026-12-02#1","2026-12-03#0","2026-12-04#0","2026-12-05#0","2026-12-05#1","2026-12-07#0","2026-12-14#0","2026-12-14#1","2026-12-15#0","2026-12-16#1","2026-12-17#0"].forEach(function(k){ S.done[k]=true; });
+  var N={
+   "2026-12-02":"Strava: swim 164 yd (watch missed about 200 m, you did 4x100 m). Easy bike 40:16.",
+   "2026-12-03":"Strava: run 3.93 mi in 40:01 (10:10 /mi).",
+   "2026-12-04":"Strava: 25 mi trainer ride in 1:29:03, avg 117 W, avg HR 143.",
+   "2026-12-05":"Strava: nothing logged Saturday. The 6.00 mi run (9:07 /mi) and 1,148 yd swim were done Sunday Dec 6, so both are checked.",
+   "2026-12-06":"Strava: did Saturday's run and swim today.",
+   "2026-12-07":"Strava: bike 40:02. Swim logged 8x25 m (109 yd) vs planned 10x25 m, so not checked.",
+   "2026-12-08":"Strava: run 3.25 mi at 8:29 /mi vs planned 5 mi, so not checked.",
+   "2026-12-09":"Strava: swim logged 109 yd (watch glitch, planned 5x100 m). Easy bike 30:00 vs planned 45:00. Not checked.",
+   "2026-12-10":"Strava: PT test, 2 mi in 13:59 (6:58 /mi). The planned run was not logged.",
+   "2026-12-11":"Strava: 10 min recovery spin only (planned bike 30 mi). Not checked.",
+   "2026-12-12":"Strava: run 5.00 mi at 8:13 /mi, avg HR 154 (planned 7 mi). Not checked.",
+   "2026-12-13":"Strava: swim 1,094 yd (about 1,000 m) in 22:43 vs planned 1,250 m. Not checked.",
+   "2026-12-14":"Strava: bike 40:01. Swim was 3x100 m sprints (328 yd) in place of 12x25 m, same distance.",
+   "2026-12-15":"Strava: run 5.00 mi at 9:29 /mi.",
+   "2026-12-16":"Strava: bike 45:02. Swim 301 yd vs planned 6x100 m, so the swim is not checked.",
+   "2026-12-17":"Strava: run 4.29 mi in 45:01 (10:29 /mi), avg HR 131."
+  };
+  Object.keys(N).forEach(function(k){ if(!S.actual[k]) S.actual[k]=N[k]; });
+  save(); try{localStorage.setItem(KEY+".seed4","1");}catch(e){}
 })();
 
 /* ---------- helpers ---------- */
