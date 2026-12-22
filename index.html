@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-17.2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-22.1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <title>Venice 70.3 Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -131,6 +131,19 @@ textarea:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);ou
 :root[data-theme="dark"]{--lift:#B58CF0;--mob:#3CC4CF}
 .s-strength{color:var(--lift)}.s-mobility{color:var(--mob)}
 .cell.today .s-strength,.cell.today .s-mobility{filter:brightness(1.25)}
+.num{border-top:0;padding:10px 0 4px}
+.goalbox{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:4px}
+.goalbox .gl{font-family:var(--f-head);font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--accent)}
+.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.gg span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.gg b{font-family:var(--f-head);font-size:25px;font-variant-numeric:tabular-nums;line-height:1.1}
+.num .hd .gt{margin-left:auto;font-family:var(--f-body);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);text-transform:none}
+.kv{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:2px 8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;align-items:baseline}
+.kv .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kv .v{font-weight:600;font-variant-numeric:tabular-nums;min-width:0}
+.kv .v small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;line-height:1.35}
+.kv .d{color:var(--muted);font-size:12px;text-align:right;white-space:nowrap}
+.kv.goal .k{color:var(--accent)}
 details.prev{margin-top:4px;border-top:1px solid var(--line)}
 details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14px}
 .num{border-top:1px solid var(--line);padding:10px 0}
@@ -169,20 +182,35 @@ details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14p
   <div class="card" id="detail"></div>
 
   <div class="card">
-    <div class="kick" style="margin-bottom:4px">My numbers · from Strava, Dec 17</div>
-    <div class="num"><div class="hd s-swim">__SWIM__<span style="color:var(--ink)">Swim</span></div>
-      <div class="ln">Now: steady 1,000 m swims at <b>2:03-2:04 /100yd</b> (Dec 6, Dec 13). Best long swim: <b>1,825 yd in 37:44</b> (Nov 25). Longest: 2,187 yd in 47:47 (Nov 11). 100 m sprints: about <b>1:45 /100yd</b> (Dec 14).</div>
-      <div class="ln">Race: 2,112 yd in 40:00 = <b>1:54 /100yd</b></div>
-      <div class="gap">Gap: about 10 sec per 100 yd faster</div></div>
-    <div class="num"><div class="hd s-bike">__BIKE__<span style="color:var(--ink)">Bike</span></div>
-      <div class="ln">Now: <b>25 mi trainer ride in 1:29:03</b> (16.8 mph), avg <b>117 W</b>, avg HR <b>143</b> (Dec 4). Longest: 41 mi in 2:30 (Sep 27). Best 1-hour power: 121 W. Strava's FTP is an estimate: 123 W.</div>
-      <div class="ln">Race: 56 mi in 3:05 = <b>18.2 mph</b></div>
-      <div class="gap">Biggest gap. Trainer speed is not road speed, so treat it as a rough guide.</div></div>
-    <div class="num"><div class="hd s-run">__RUN__<span style="color:var(--ink)">Run</span></div>
-      <div class="ln">Now: <b>10 mi in 1:22:42</b> (8:10 /mi), avg HR <b>170</b> (Nov 21). 10K <b>48:41</b>, 5K <b>23:01</b>. Recent: 5 mi at 8:13 /mi, avg HR 154 (Dec 12). 2 mi in 13:59 (Dec 10). Easy runs: 8:53-10:29 /mi at HR 120-131.</div>
-      <div class="ln">Race: 13.1 mi in 2:00 = <b>~9:10 /mi</b></div>
-      <div class="gap">Run is your strongest leg. The goal is holding pace after the bike.</div></div>
-    <p class="note" style="margin:10px 0 0">Your 10-miler average of 170 was about 88% of your max. Your easy run average of 120 was about 62%.</p>
+    <div class="kick" style="margin-bottom:6px">My numbers · Strava, Dec 22</div>
+    <div class="goalbox">
+      <div class="gl">Race goal · Sub 6 hrs</div>
+      <div class="gg"><div><span>Swim</span><b>40:14</b></div><div><span>Bike</span><b>3:06:40</b></div><div><span>Run</span><b>1:50:16</b></div></div>
+      <div class="note" style="margin-top:6px">The three legs add up to 5:37:10. That leaves 22:50 for transitions and a buffer.</div>
+    </div>
+
+    <div class="num"><div class="hd s-swim">__SWIM__<span style="color:var(--ink)">Swim</span><span class="gt">Goal 40:14</span></div>
+      <div class="kv"><span class="k">Best pace</span><span class="v">1:56 /100yd<small>1,750 yd in 34:07, about a mile</small></span><span class="d">Dec 19</span></div>
+      <div class="kv"><span class="k">Longest</span><span class="v">2,187 yd · 47:47<small>2:11 /100yd</small></span><span class="d">Nov 11</span></div>
+      <div class="kv"><span class="k">Sprints</span><span class="v">1:37 /100yd<small>4 x 50 m</small></span><span class="d">Dec 21</span></div>
+      <div class="kv goal"><span class="k">Race goal</span><span class="v">1.2 mi · 40:14<small>1:54 /100yd (2:05 /100m)</small></span><span class="d"></span></div>
+      <div class="gap">Gap: about 2-3 sec per 100 yd faster than your best pace</div></div>
+
+    <div class="num"><div class="hd s-bike">__BIKE__<span style="color:var(--ink)">Bike</span><span class="gt">Goal 3:06:40</span></div>
+      <div class="kv"><span class="k">Longest</span><span class="v">41 mi · 2:30<small>16.5 mph on the trainer</small></span><span class="d">Sep 27</span></div>
+      <div class="kv"><span class="k">Latest long</span><span class="v">2:03 · avg 121 W<small>HR 150. Strava shows no distance for it.</small></span><span class="d">Dec 18</span></div>
+      <div class="kv"><span class="k">25 mi ride</span><span class="v">1:29:03 · 16.8 mph<small>avg 117 W, HR 143</small></span><span class="d">Dec 4</span></div>
+      <div class="kv"><span class="k">Best power</span><span class="v">126 W for 1 hr<small>133 W for 20 min. Strava's FTP estimate: 123 W.</small></span><span class="d">Dec 18</span></div>
+      <div class="kv goal"><span class="k">Race goal</span><span class="v">56 mi · 3:06:40<small>18.0 mph</small></span><span class="d"></span></div>
+      <div class="gap">Gap: about 1.2 mph faster than your 25-mile ride. Trainer speed runs low, so treat it as a rough guide.</div></div>
+
+    <div class="num"><div class="hd s-run">__RUN__<span style="color:var(--ink)">Run</span><span class="gt">Goal 1:50:16</span></div>
+      <div class="kv"><span class="k">Longest</span><span class="v">10.13 mi · 1:22:42<small>8:10 /mi, avg HR 170</small></span><span class="d">Nov 21</span></div>
+      <div class="kv"><span class="k">5K · 10K</span><span class="v">23:01 · 48:41<small>7:25 /mi · 7:50 /mi</small></span><span class="d">Nov 21</span></div>
+      <div class="kv"><span class="k">Mile · 2 mi</span><span class="v">6:42 · 13:51</span><span class="d">Jun 3 · Dec 10</span></div>
+      <div class="kv"><span class="k">Latest long</span><span class="v">8.00 mi · 8:36 /mi<small>avg HR 151</small></span><span class="d">Dec 19</span></div>
+      <div class="kv goal"><span class="k">Race goal</span><span class="v">13.1 mi · 1:50:16<small>8:25 /mi</small></span><span class="d"></span></div>
+      <div class="gap">Your 10-mile pace beat goal pace. The test is holding 8:25 for 13.1 miles after the bike.</div></div>
   </div>
 
   <div class="card">
@@ -198,7 +226,9 @@ details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14p
     <div class="chips"><span class="chip key">70% = 136 bpm</span><span class="chip key">85% = 165 bpm</span><span class="chip key">85-87% = 165-169 bpm</span></div>
     <div class="kick" style="margin-bottom:2px">Quick lookup</div>
     <div class="chips"><span class="chip">60% = 116</span><span class="chip">65% = 126</span><span class="chip">70% = 136</span><span class="chip">75% = 146</span><span class="chip">80% = 155</span><span class="chip">85% = 165</span><span class="chip">87% = 169</span><span class="chip">90% = 175</span><span class="chip">95% = 184</span></div>
-    <p class="note" style="margin:0">Percentages are of your max of 194. Strava uses its own zone settings, so its zone labels will not match this chart.</p>
+    <div class="kick" style="margin-bottom:2px">Where recent efforts landed</div>
+    <div class="chips"><span class="chip">Easy run · HR 131 · 68% · Z2</span><span class="chip">8 mi run · HR 151 · 78% · Z3</span><span class="chip">2 hr bike · HR 150 · 77% · Z3</span><span class="chip">10 mi run · HR 170 · 88% · Z4</span><span class="chip">2 mi test · HR 176 · 91% · Z5</span></div>
+    <p class="note" style="margin:0">Percentages are of your max of 194. The highest reading recently was 186 (Dec 10 test), so your max has not changed. Strava uses its own zone settings, so its zone labels will not match this chart.</p>
   </div>
 
   <div class="card">
@@ -274,7 +304,7 @@ OLD.forEach(function(w,i){ w.d.forEach(function(day,j){
   PLAN[key(addDays(START_OLD,i*7+j))]={week:-2,prev:true,pw:i+1,block:w.b,focus:day[0],sess:day[1].map(function(x){return {sp:x[0],ti:x[1],de:x[2]};})};
 }); });
 var RACEKEY=key(RACE);
-PLAN[RACEKEY]={week:-1,race:true,sess:[{sp:"race",ti:"IRONMAN 70.3 Venice",de:"1.2 mi swim, 56 mi bike, 13.1 mi run. Goal: sub-6 hours."}]};
+PLAN[RACEKEY]={week:-1,race:true,sess:[{sp:"race",ti:"IRONMAN 70.3 Venice",de:"1.2 mi swim, 56 mi bike, 13.1 mi run. Goal: sub-6 hours (swim 40:14, bike 3:06:40, run 1:50:16)."}]};
 var LASTPLAN=key(addDays(START,55));
 
 /* ---------- state + storage ---------- */
