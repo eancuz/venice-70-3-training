@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-22.8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-22.9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <title>Venice 70.3 Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -649,7 +649,7 @@ function legGroup(id,title,goal,items,icn){
   return h+'</ul></div></details>';
 }
 function renderRace(){
-  var pk=ckCount(PACK);
+  var pk=ckCount(PACK), gc=ckCount(GEARCK);
   var h='<h2 class="th">Race Day</h2>';
   h+='<div class="card"><div class="kick" style="margin-bottom:6px">Race plan · Sat Apr 24, 2027</div><div class="goalbox"><div class="gl">Sub 6 hrs</div>'+
     '<div class="gg"><div><span>Swim</span><b>40:14</b><small>1:54 /100yd</small></div><div><span>Bike</span><b>3:06:40</b><small>18.0 mph</small></div><div><span>Run</span><b>1:50:16</b><small>8:25 /mi</small></div></div></div>'+
@@ -659,6 +659,7 @@ function renderRace(){
     '<details class="grp" data-g="leg-t"'+(OPEN["leg-t"]?' open':'')+'><summary><span>Transitions and buffer</span><span class="cnt">22:50</span></summary><div class="gb"><ul class="pl"><li>The three legs add up to 5:37:10, which leaves 22:50 under 6 hours.</li><li>A rough split: about 5 min in T1, 3 min in T2, and about 15 min of slack for a slower swim, a flat tire or a hot run.</li></ul></div></details>'+
     '<p class="note" style="margin:6px 0 0">This is a starting plan built from your training numbers. Your coach or I can adjust it.</p></div>';
   h+='<div class="card"><div class="kick" style="margin-bottom:6px">Race morning</div><label class="f" for="st" style="margin-top:0">My swim start time</label><input class="in" id="st" type="time" data-f="startTime" value="'+esc(fv("startTime"))+'"><p class="note" style="margin:6px 0 4px">Enter your wave time and the times below fill in. It is a template, so check transition and bag-drop times in the athlete guide.</p><div id="tlbox">'+tlHtml()+'</div></div>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:4px">Race-ready checks · '+gc.d+' of '+gc.n+'</div>'+groupsHtml(GEARCK)+'</div>';
   h+='<div class="card"><div class="kick" style="margin-bottom:4px">Packing list · '+pk.d+' of '+pk.n+' packed</div>'+groupsHtml(PACK)+'</div>';
   $("t-race").innerHTML=h;
 }
@@ -718,7 +719,7 @@ var GEARCK=[
  ["gr-run","Run and kit",[["shoe","Race shoes worn in (30+ miles)"],["suit","Race kit worn on a long session"],["watch","Watch and bike computer set up and charged"],["fuel","Race fuel tested on long sessions"]]]
 ];
 function renderGear(){
-  var G=X().gear||[], gc=ckCount(GEARCK), h='<h2 class="th">Gear</h2>';
+  var G=X().gear||[], h='<h2 class="th">Gear</h2>';
   h+='<div class="card"><div class="kick" style="margin-bottom:4px">My gear</div>';
   if(!G.length) h+='<p class="empty">Nothing here yet. Add your shoes, bike, wetsuit and watch to see when each needs replacing.</p>';
   G.forEach(function(g){
@@ -734,7 +735,6 @@ function renderGear(){
     field("Used so far",'<input class="in" id="gg-used" type="number" inputmode="decimal" value="0">')+
     field("Replace at (optional)",'<input class="in" id="gg-ret" type="number" inputmode="decimal" placeholder="400">')+'</div>'+
     '<button class="btn pri full" data-act="gear-add">Add gear</button></div></details></div>';
-  h+='<div class="card"><div class="kick" style="margin-bottom:4px">Race-ready checks · '+gc.d+' of '+gc.n+'</div>'+groupsHtml(GEARCK)+'</div>';
   $("t-gear").innerHTML=h;
 }
 
