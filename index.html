@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-22.7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-22.8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <title>Venice 70.3 Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -206,6 +206,7 @@ textarea.in{min-height:84px}
 .pb.warn i{background:var(--bike)}.pb.over i{background:var(--accent)}
 .adds{display:flex;gap:8px;margin-top:8px}
 .adds .in{max-width:130px}
+.goalrow .a{color:var(--accent)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .toast.show{opacity:1}
 .btn.full{width:100%;margin-top:12px}
@@ -245,40 +246,9 @@ textarea.in{min-height:84px}
 
   </section>
 
-  <section class="tab" id="t-num" hidden>
-  <h2 class="th">Numbers</h2>
-  <div class="card">
-    <div class="kick" style="margin-bottom:6px">My numbers · Strava, Dec 22</div>
-    <div class="goalbox">
-      <div class="gl">Race goal · Sub 6 hrs</div>
-      <div class="gg"><div><span>Swim</span><b>40:14</b></div><div><span>Bike</span><b>3:06:40</b></div><div><span>Run</span><b>1:50:16</b></div></div>
-      <div class="note" style="margin-top:6px">The three legs add up to 5:37:10. That leaves 22:50 for transitions and a buffer.</div>
-    </div>
-
-    <div class="num"><div class="hd s-swim">__SWIM__<span style="color:var(--ink)">Swim</span><span class="gt">Goal 40:14</span></div>
-      <div class="kv"><span class="k">Best pace</span><span class="v">1:56 /100yd<small>1,750 yd in 34:07, about a mile</small></span><span class="d">Dec 19</span></div>
-      <div class="kv"><span class="k">Longest</span><span class="v">2,187 yd · 47:47<small>2:11 /100yd</small></span><span class="d">Nov 11</span></div>
-      <div class="kv"><span class="k">Sprints</span><span class="v">1:37 /100yd<small>4 x 50 m</small></span><span class="d">Dec 21</span></div>
-      <div class="kv goal"><span class="k">Race goal</span><span class="v">1.2 mi · 40:14<small>1:54 /100yd (2:05 /100m)</small></span><span class="d"></span></div>
-      <div class="gap">Gap: about 2-3 sec per 100 yd faster than your best pace</div></div>
-
-    <div class="num"><div class="hd s-bike">__BIKE__<span style="color:var(--ink)">Bike</span><span class="gt">Goal 3:06:40</span></div>
-      <div class="kv"><span class="k">Longest</span><span class="v">41 mi · 2:30<small>16.5 mph on the trainer</small></span><span class="d">Sep 27</span></div>
-      <div class="kv"><span class="k">Latest long</span><span class="v">2:03 · avg 121 W<small>HR 150. Strava shows no distance for it.</small></span><span class="d">Dec 18</span></div>
-      <div class="kv"><span class="k">25 mi ride</span><span class="v">1:29:03 · 16.8 mph<small>avg 117 W, HR 143</small></span><span class="d">Dec 4</span></div>
-      <div class="kv"><span class="k">Best power</span><span class="v">126 W for 1 hr<small>133 W for 20 min. Strava's FTP estimate: 123 W.</small></span><span class="d">Dec 18</span></div>
-      <div class="kv goal"><span class="k">Race goal</span><span class="v">56 mi · 3:06:40<small>18.0 mph</small></span><span class="d"></span></div>
-      <div class="gap">Gap: about 1.2 mph faster than your 25-mile ride. Trainer speed runs low, so treat it as a rough guide.</div></div>
-
-    <div class="num"><div class="hd s-run">__RUN__<span style="color:var(--ink)">Run</span><span class="gt">Goal 1:50:16</span></div>
-      <div class="kv"><span class="k">Longest</span><span class="v">10.13 mi · 1:22:42<small>8:10 /mi, avg HR 170</small></span><span class="d">Nov 21</span></div>
-      <div class="kv"><span class="k">5K · 10K</span><span class="v">23:01 · 48:41<small>7:25 /mi · 7:50 /mi</small></span><span class="d">Nov 21</span></div>
-      <div class="kv"><span class="k">Mile · 2 mi</span><span class="v">6:42 · 13:51</span><span class="d">Jun 3 · Dec 10</span></div>
-      <div class="kv"><span class="k">Latest long</span><span class="v">8.00 mi · 8:36 /mi<small>avg HR 151</small></span><span class="d">Dec 19</span></div>
-      <div class="kv goal"><span class="k">Race goal</span><span class="v">13.1 mi · 1:50:16<small>8:25 /mi</small></span><span class="d"></span></div>
-      <div class="gap">Your 10-mile pace beat goal pace. The test is holding 8:25 for 13.1 miles after the bike.</div></div>
-  </div>
-
+  <section class="tab" id="t-rec" hidden>
+  <h2 class="th">Records</h2>
+  <div class="tab" id="rec-top"></div>
   <div class="card">
     <div class="kick" style="margin-bottom:2px">Heart rate cheat sheet · max 194 bpm</div>
     <div class="hz">
@@ -290,10 +260,12 @@ textarea.in{min-height:84px}
     </div>
     <div class="kick" style="margin-bottom:2px">Plan targets</div>
     <div class="chips"><span class="chip key">70% = 136 bpm</span><span class="chip key">85% = 165 bpm</span><span class="chip key">85-87% = 165-169 bpm</span></div>
+    <details class="grp" data-g="hrmore"><summary><span>More: quick lookup and recent efforts</span></summary><div class="gb">
     <div class="kick" style="margin-bottom:2px">Quick lookup</div>
     <div class="chips"><span class="chip">60% = 116</span><span class="chip">65% = 126</span><span class="chip">70% = 136</span><span class="chip">75% = 146</span><span class="chip">80% = 155</span><span class="chip">85% = 165</span><span class="chip">87% = 169</span><span class="chip">90% = 175</span><span class="chip">95% = 184</span></div>
     <div class="kick" style="margin-bottom:2px">Where recent efforts landed</div>
     <div class="chips"><span class="chip">Easy run · HR 131 · 68% · Z2</span><span class="chip">8 mi run · HR 151 · 78% · Z3</span><span class="chip">2 hr bike · HR 150 · 77% · Z3</span><span class="chip">10 mi run · HR 170 · 88% · Z4</span><span class="chip">2 mi test · HR 176 · 91% · Z5</span></div>
+    </div></details>
     <p class="note" style="margin:0">Percentages are of your max of 194. The highest reading recently was 186 (Dec 10 test), so your max has not changed. Strava uses its own zone settings, so its zone labels will not match this chart.</p>
   </div>
 
@@ -302,7 +274,6 @@ textarea.in{min-height:84px}
   <section class="tab" id="t-race" hidden></section>
   <section class="tab" id="t-fuel" hidden></section>
   <section class="tab" id="t-gear" hidden></section>
-  <section class="tab" id="t-rec" hidden></section>
   <section class="tab" id="t-ven" hidden></section>
 
   <section class="tab" id="t-bak" hidden>
@@ -622,7 +593,7 @@ $("theme").onclick=function(){
 };
 document.querySelectorAll(".num .hd").forEach(function(el){ el.innerHTML=el.innerHTML.replace("__SWIM__",ic("swim")).replace("__BIKE__",ic("bike")).replace("__RUN__",ic("run")); });
 /* ---------- tabs and extra sheets ---------- */
-var TABS=[["plan","Plan"],["num","Numbers"],["race","Race Day"],["fuel","Fuel"],["gear","Gear"],["rec","Records"],["ven","Venice"],["bak","Backup"]];
+var TABS=[["plan","Plan"],["rec","Records"],["fuel","Fuel"],["gear","Gear"],["race","Race Day"],["ven","Venice"],["bak","Backup"]];
 var cur="plan", OPEN={}, REC_EDIT=null, ARM=null;
 function X(){ if(!S.x) S.x={}; return S.x; }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
@@ -773,11 +744,13 @@ var REC0=[
  ["bike","Longest ride","41 mi","2:30 · 16.5 mph","2026-09-27"],["bike","25 mile ride","1:29:03","16.8 mph · 117 W","2026-12-04"],["bike","Best 20 min power","133 W","","2026-12-18"],["bike","Best 1 hr power","126 W","","2026-12-18"],
  ["run","Mile","6:42","","2026-06-03"],["run","2 miles","13:51","","2026-12-10"],["run","5K","23:01","7:25 /mi","2026-11-21"],["run","10K","48:41","7:50 /mi","2026-11-21"],["run","Longest run","10.13 mi","1:22:42 · 8:10 /mi","2026-11-21"]
 ];
+var GOALROW={swim:["1.2 mi · 40:14","1:54 /100yd (2:05 /100m)"],bike:["56 mi · 3:06:40","18.0 mph"],run:["13.1 mi · 1:50:16","8:25 /mi"]};
 var RSP=[["swim","Swim"],["bike","Bike"],["run","Run"],["other","Other"]];
 function renderRec(){
   var x=X(); if(!x.rec){ x.rec=REC0.map(function(r,i){ return {id:"r"+i,sp:r[0],label:r[1],val:r[2],det:r[3],date:r[4]}; }); save(); }
+  if(!x.m1){ x.m1=1; if(!x.rec.some(function(r){return r.label==="Est. FTP";})) x.rec.push({id:"r-ftp",sp:"bike",label:"Est. FTP",val:"123 W",det:"Strava estimate",date:"2026-12-18"}); save(); }
   var ed=null; x.rec.forEach(function(r){ if(r.id===REC_EDIT) ed=r; }); if(!ed) REC_EDIT=null;
-  var h='<h2 class="th">Records</h2>';
+  var h='';
   h+='<div class="card"><details class="grp" data-g="recform"'+(OPEN.recform?' open':'')+'><summary><span>'+(ed?'Edit record':'Add a record')+'</span></summary><div class="gb">'+
     '<div class="g2">'+field("Sport",'<select class="in" id="rc-sp">'+opts(RSP,ed?ed.sp:"run")+'</select>')+field("Date",'<input class="in" id="rc-date" type="date" value="'+esc(ed?ed.date:TODAY)+'">')+'</div>'+
     field("What",'<input class="in" id="rc-label" type="text" placeholder="Half marathon" value="'+esc(ed?ed.label:"")+'">')+
@@ -785,16 +758,17 @@ function renderRec(){
     '<button class="btn pri full" data-act="rec-save">'+(ed?'Save changes':'Add record')+'</button>'+
     (ed?'<div class="row" style="margin:8px 0 0"><button class="btn" data-act="rec-cancel">Cancel</button><button class="btn" data-act="rec-del" data-id="'+ed.id+'">Delete record</button></div>':'')+
     '</div></details>'+
-    '<p class="note" style="margin:0">Tap any record to edit it. They start from your Strava best efforts.</p></div>';
+    '<p class="note" style="margin:0">Tap any record to edit it, or add your own above. Everything is saved on your phone and works without Claude. The first records came from your Strava best efforts on Dec 22.</p></div>';
   RSP.forEach(function(s){
     var list=x.rec.filter(function(r){return r.sp===s[0];}); if(!list.length) return;
     h+='<div class="card"><div class="num" style="padding:0"><div class="hd'+(P[s[0]]?' s-'+s[0]:'')+'">'+(P[s[0]]?ic(s[0]):'')+'<span style="color:var(--ink)">'+s[1]+'</span></div>';
     list.forEach(function(r){
       h+='<button class="it" data-act="rec-edit" data-id="'+r.id+'"><div><div class="a">'+esc(r.label)+'</div>'+(r.det?'<div class="b">'+esc(r.det)+'</div>':'')+'</div><div class="r">'+esc(r.val)+'<small>'+esc(shortDate(r.date))+'</small></div></button>';
     });
+    var g=GOALROW[s[0]]; if(g) h+='<div class="it goalrow"><div><div class="a">Race goal</div><div class="b">'+g[1]+'</div></div><div class="r">'+g[0]+'</div></div>';
     h+='</div></div>';
   });
-  $("t-rec").innerHTML=h;
+  $("rec-top").innerHTML=h;
 }
 
 /* ----- Venice ----- */
