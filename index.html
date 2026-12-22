@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-22.2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-22.3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <title>Venice 70.3 Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -156,6 +156,59 @@ details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14p
 .theme{align-self:center}
 @media (prefers-reduced-motion:no-preference){.cell,.sess,.box{transition:background .15s,border-color .15s}}
 @media (max-width:370px){.cell{min-height:60px}.cell .ic svg{width:13px;height:13px}}
+/* tabs + extra sheets */
+.sa{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:29;background:var(--bg);margin:0 -16px;padding:6px 16px 8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-family:var(--f-head);font-weight:700;font-size:17px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tab{display:flex;flex-direction:column;gap:14px}
+.tab[hidden]{display:none}
+.th{font-size:32px;line-height:1;padding:2px 2px 0}
+.in{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea.in{min-height:84px}
+.in:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.grp{border-top:1px solid var(--line)}
+.grp:first-of-type{border-top:0}
+.grp>summary{display:flex;align-items:center;gap:8px;padding:12px 0;font-weight:600;cursor:pointer;list-style:none}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary .cnt{margin-left:auto;color:var(--muted);font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+.grp>summary::after{content:"›";color:var(--muted);font-size:20px;line-height:1;transition:transform .15s}
+.grp[open]>summary::after{transform:rotate(90deg)}
+.grp .gb{padding:0 0 10px}
+.cl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0}
+.cl:last-child{border-bottom:0}
+.cl .box{width:26px;height:26px;border-radius:8px}
+.cl .box svg{width:16px;height:16px}
+.cl.on .box{background:var(--done);border-color:var(--done);color:var(--on-accent)}
+.cl.on .t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+.cl .t{min-width:0;overflow-wrap:anywhere}
+.tl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.tl .tm{font-weight:700;font-variant-numeric:tabular-nums}
+.pl{margin:0 0 4px;padding-left:18px;font-size:14px}
+.pl li{margin:5px 0}
+.gg small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sg>div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sg span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sg b{font-family:var(--f-head);font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sg small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:11px 0;border-top:1px solid var(--line);align-items:start;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;color:inherit}
+.it .a{font-weight:600}
+.it .b{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.it .r{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.it .r small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.x{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;padding:2px 8px;border-radius:8px}
+.x.arm{color:var(--on-accent);background:var(--accent);font-size:13px;font-weight:600;padding:6px 10px}
+.pb{height:8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.pb i{display:block;height:100%;background:var(--done)}
+.pb.warn i{background:var(--bike)}.pb.over i{background:var(--accent)}
+.adds{display:flex;gap:8px;margin-top:8px}
+.adds .in{max-width:130px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.toast.show{opacity:1}
+.btn.full{width:100%;margin-top:12px}
 </style>
 
 </head><body><div class="app" id="app">
@@ -167,6 +220,10 @@ details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14p
     <div class="count"><b id="days">–</b><span>days to race</span></div>
   </div>
 
+  <div class="sa"></div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+
+  <section class="tab" id="t-plan">
   <div class="card sum" id="sum"></div>
 
   <div class="card">
@@ -181,6 +238,15 @@ details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14p
 
   <div class="card" id="detail"></div>
 
+  <div class="card">
+    <div class="kick" style="margin-bottom:4px">Weekly progress · new 8-week plan</div>
+    <div id="weeks"></div>
+  </div>
+
+  </section>
+
+  <section class="tab" id="t-num" hidden>
+  <h2 class="th">Numbers</h2>
   <div class="card">
     <div class="kick" style="margin-bottom:6px">My numbers · Strava, Dec 22</div>
     <div class="goalbox">
@@ -231,14 +297,19 @@ details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14p
     <p class="note" style="margin:0">Percentages are of your max of 194. The highest reading recently was 186 (Dec 10 test), so your max has not changed. Strava uses its own zone settings, so its zone labels will not match this chart.</p>
   </div>
 
-  <div class="card">
-    <div class="kick" style="margin-bottom:4px">Weekly progress · new 8-week plan</div>
-    <div id="weeks"></div>
-  </div>
+  </section>
 
+  <section class="tab" id="t-race" hidden></section>
+  <section class="tab" id="t-fuel" hidden></section>
+  <section class="tab" id="t-gear" hidden></section>
+  <section class="tab" id="t-rec" hidden></section>
+  <section class="tab" id="t-ven" hidden></section>
+
+  <section class="tab" id="t-bak" hidden>
+  <h2 class="th">Backup</h2>
   <div class="card">
     <div class="kick" style="margin-bottom:6px">Save your progress</div>
-    <p class="note" style="margin:0 0 10px">Check-offs and notes are saved in this browser on this device. If you clear Safari's website data they are lost, so copy a backup now and then.</p>
+    <p class="note" style="margin:0 0 10px">Check-offs, notes and everything in the Race Day, Fuel, Gear, Records and Venice tabs are saved in this browser on this device. If you clear Safari's website data they are lost, so copy a backup now and then.</p>
     <div class="row" style="margin-top:0">
       <button class="btn" id="exp">Copy backup</button>
       <button class="btn" id="imp">Restore from backup</button>
@@ -248,7 +319,9 @@ details.prev summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14p
   </div>
 
   <button class="btn theme" id="theme">Switch light / dark</button>
+  </section>
   <div class="note" id="ver" style="text-align:center"></div>
+  <div class="toast" id="toast" role="status"></div>
 </div>
 
 <script>
@@ -310,8 +383,8 @@ var LASTPLAN=key(addDays(START,55));
 /* ---------- state + storage ---------- */
 var KEY="venice703.v1", mem=null;
 function load(){
-  try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); return {done:o.done||{},actual:o.actual||{},notes:o.notes||{}};}}catch(e){}
-  return mem||{done:{},actual:{},notes:{}};
+  try{var r=localStorage.getItem(KEY); if(r){var o=JSON.parse(r); return {done:o.done||{},actual:o.actual||{},notes:o.notes||{},x:o.x||{}};}}catch(e){}
+  return mem||{done:{},actual:{},notes:{},x:{}};
 }
 var S=load();
 function save(){ mem=S; try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){return false;} }
@@ -507,7 +580,7 @@ $("exp").onclick=function(){
 $("imp").onclick=function(){
   try{
     var o=JSON.parse($("bk").value); if(!o||typeof o!=="object"||!o.done) throw new Error("bad");
-    S={done:o.done||{},actual:o.actual||{},notes:o.notes||{}}; save(); renderAll(); $("bkmsg").textContent="Backup restored.";
+    S={done:o.done||{},actual:o.actual||{},notes:o.notes||{},x:o.x||{}}; save(); renderAll(); renderTab(cur); $("bkmsg").textContent="Backup restored.";
   }catch(err){ $("bkmsg").textContent="That text is not a valid backup. Paste the full text you copied."; }
 };
 $("theme").onclick=function(){
@@ -515,7 +588,267 @@ $("theme").onclick=function(){
   r.setAttribute("data-theme",dark?"light":"dark");
 };
 document.querySelectorAll(".num .hd").forEach(function(el){ el.innerHTML=el.innerHTML.replace("__SWIM__",ic("swim")).replace("__BIKE__",ic("bike")).replace("__RUN__",ic("run")); });
-renderLegend(); renderAll();
+/* ---------- tabs and extra sheets ---------- */
+var TABS=[["plan","Plan"],["num","Numbers"],["race","Race Day"],["fuel","Fuel"],["gear","Gear"],["rec","Records"],["ven","Venice"],["bak","Backup"]];
+var cur="plan", OPEN={}, REC_EDIT=null, ARM=null;
+function X(){ if(!S.x) S.x={}; return S.x; }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function fv(id,def){ var f=X().f||{}; var v=f[id]; return (v!==undefined&&v!=="")?v:(def===undefined?"":def); }
+function setF(id,v){ var x=X(); x.f=x.f||{}; if(v===""||v==null) delete x.f[id]; else x.f[id]=v; save(); }
+function isCk(id){ var c=X().ck||{}; return !!c[id]; }
+function togCk(id){ var x=X(); x.ck=x.ck||{}; if(x.ck[id]) delete x.ck[id]; else x.ck[id]=true; save(); }
+var tt=null;
+function toast(m){ var el=$("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(function(){el.classList.remove("show");},1300); }
+function num(v){ var n=parseFloat(String(v).replace(",",".")); return isFinite(n)?n:0; }
+function fmt1(n){ return String(Math.round(n*10)/10); }
+function pad2(n){ return ("0"+n).slice(-2); }
+function shortDate(s){ if(!/^\d{4}-\d\d-\d\d$/.test(s||"")) return s||""; return MONTHS[parseInt(s.slice(5,7),10)-1].slice(0,3)+" "+parseInt(s.slice(8),10); }
+function dur(min){ min=Math.round(min); return min>=60?Math.floor(min/60)+" hr"+(min%60?" "+(min%60)+" min":""):min+" min"; }
+function armed(t){
+  var k=t.dataset.act+":"+(t.dataset.id||""); if(ARM===k){ ARM=null; return true; }
+  ARM=k; var old=t.textContent; t.textContent="Delete?"; t.classList.add("arm");
+  setTimeout(function(){ if(ARM===k){ ARM=null; t.textContent=old; t.classList.remove("arm"); } },2500);
+  return false;
+}
+function groupHtml(g){
+  var n=g[2].length, d=g[2].filter(function(it){return isCk(g[0]+"."+it[0]);}).length;
+  var h='<details class="grp" data-g="'+g[0]+'"'+(OPEN[g[0]]?' open':'')+'><summary><span>'+esc(g[1])+'</span><span class="cnt">'+d+'/'+n+'</span></summary><div class="gb">';
+  g[2].forEach(function(it){ var on=isCk(g[0]+"."+it[0]); h+='<button class="cl'+(on?' on':'')+'" data-ck="'+g[0]+'.'+it[0]+'" aria-pressed="'+on+'"><span class="box">'+ic("check")+'</span><span class="t">'+esc(it[1])+'</span></button>'; });
+  return h+'</div></details>';
+}
+function ckCount(groups){ var n=0,d=0; groups.forEach(function(g){ g[2].forEach(function(it){ n++; if(isCk(g[0]+"."+it[0])) d++; }); }); return {n:n,d:d}; }
+function groupsHtml(groups){ return groups.map(groupHtml).join(""); }
+function field(label,html){ return '<div><label class="f">'+label+'</label>'+html+'</div>'; }
+function opts(list,sel){ return list.map(function(o){ return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(sel)?' selected':'')+'>'+esc(o[1])+'</option>'; }).join(""); }
+
+/* ----- Race Day ----- */
+var PACK=[
+ ["pk-swim","Swim",[["wet","Wetsuit, if the race allows it"],["gog","Goggles, plus a spare pair"],["glide","Anti-chafe balm"],["cap","Swim cap, if the race does not hand one out"]]],
+ ["pk-bike","Bike",[["bike","Bike, serviced and ready"],["hel","Helmet"],["shoe","Bike shoes"],["rep","Spare tube, CO2 and tire levers"],["bot","Bottles and cages"],["sun","Sunglasses"]]],
+ ["pk-run","Run",[["rs","Run shoes"],["belt","Race belt and bib"],["cap","Cap or visor"],["sock","Socks"]]],
+ ["pk-fuel","Fuel",[["bk","Breakfast food"],["gel","Gels and chews"],["el","Electrolytes or drink mix"]]],
+ ["pk-adm","Travel and admin",[["id","Passport or ID"],["reg","Registration confirmation"],["tech","Watch, phone and chargers"],["tow","Towel and warm clothes for after"],["sc","Sunscreen"]]]
+];
+var TL=[[-210,"Wake up and eat your usual breakfast"],[-150,"Leave for the venue"],[-120,"Set up your transition area. Check tires, bottles and shoes"],[-75,"Last bathroom stop and bag drop-off"],[-45,"Wetsuit on, easy warm-up, sip fluids"],[-15,"One gel, then line up for your wave"],[0,"Swim start"]];
+function fmtClock(min){ min=((min%1440)+1440)%1440; var h=Math.floor(min/60), m=min%60, ap=h>=12?"PM":"AM"; h=h%12||12; return h+":"+pad2(m)+" "+ap; }
+function tlHtml(){
+  var st=fv("startTime"), base=/^\d\d:\d\d$/.test(st)?parseInt(st.slice(0,2),10)*60+parseInt(st.slice(3),10):null;
+  return TL.map(function(r){
+    var off=r[0], t;
+    if(base!==null) t=fmtClock(base+off); else t=off===0?"Start":(Math.floor(-off/60)+":"+pad2((-off)%60)+" before");
+    return '<div class="tl"><span class="tm">'+t+'</span><span>'+esc(r[1])+'</span></div>';
+  }).join("");
+}
+function legGroup(id,title,goal,items,icn){
+  var h='<details class="grp" data-g="'+id+'"'+(OPEN[id]?' open':'')+'><summary><span class="s-'+icn+'" style="display:inline-flex">'+ic(icn)+'</span><span>'+title+'</span><span class="cnt">'+goal+'</span></summary><div class="gb"><ul class="pl">';
+  items.forEach(function(x){ h+='<li>'+esc(x)+'</li>'; });
+  return h+'</ul></div></details>';
+}
+function renderRace(){
+  var pk=ckCount(PACK);
+  var h='<h2 class="th">Race Day</h2>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:6px">Race plan · Sat Apr 24, 2027</div><div class="goalbox"><div class="gl">Sub 6 hrs</div>'+
+    '<div class="gg"><div><span>Swim</span><b>40:14</b><small>1:54 /100yd</small></div><div><span>Bike</span><b>3:06:40</b><small>18.0 mph</small></div><div><span>Run</span><b>1:50:16</b><small>8:25 /mi</small></div></div></div>'+
+    legGroup("leg-swim","Swim","1.2 mi",["Start steady: the first 200 yd about 3 sec per 100 yd slower than goal pace, then settle into 1:54 /100yd.","Sight every 6 to 8 strokes, the same as in training.","The water is cold (about 63°F). Splash your face and breathe out before the start.","Leave the water easy: heart rate down, goggles up, wetsuit half off."],"swim")+
+    legGroup("leg-bike","Bike","56 mi",["Settle for the first 20 minutes and keep heart rate at or under about 150 bpm (77%), where your long rides have sat.","Ride by effort, not speed. Wind on a flat course changes your speed, so watch heart rate and power.","Eat and drink on a timer (see the Fuel tab).","Spin easy for the last mile and loosen your legs for the run."],"bike")+
+    legGroup("leg-run","Run","13.1 mi",["Miles 1 and 2 at 8:30 to 8:40 /mi, even if it feels easy off the bike.","Then settle at 8:25 /mi and keep heart rate at or under about 165 bpm (85%) until mile 10.","Last 5K: pick up the pace only if your form is still good."],"run")+
+    '<details class="grp" data-g="leg-t"'+(OPEN["leg-t"]?' open':'')+'><summary><span>Transitions and buffer</span><span class="cnt">22:50</span></summary><div class="gb"><ul class="pl"><li>The three legs add up to 5:37:10, which leaves 22:50 under 6 hours.</li><li>A rough split: about 5 min in T1, 3 min in T2, and about 15 min of slack for a slower swim, a flat tire or a hot run.</li></ul></div></details>'+
+    '<p class="note" style="margin:6px 0 0">This is a starting plan built from your training numbers. Your coach or I can adjust it.</p></div>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:6px">Race morning</div><label class="f" for="st" style="margin-top:0">My swim start time</label><input class="in" id="st" type="time" data-f="startTime" value="'+esc(fv("startTime"))+'"><p class="note" style="margin:6px 0 4px">Enter your wave time and the times below fill in. It is a template, so check transition and bag-drop times in the athlete guide.</p><div id="tlbox">'+tlHtml()+'</div></div>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:4px">Packing list · '+pk.d+' of '+pk.n+' packed</div>'+groupsHtml(PACK)+'</div>';
+  $("t-race").innerHTML=h;
+}
+
+/* ----- Fuel ----- */
+function fuelCalc(){
+  var bc=num(fv("fp-bc",70)), rc=num(fv("fp-rc",45)), fl=num(fv("fp-fl",600)), na=num(fv("fp-na",500)), gl=num(fv("fp-gl",25))||25;
+  var bh=3+6/60+40/3600, rh=1+50/60+16/3600;
+  var bt=Math.round(bh*bc), rt=Math.round(rh*rc);
+  return '<div class="sg">'+
+   '<div><span>Bike · 3:06:40</span><b>'+bt+' g</b><small>about '+Math.ceil(bt/gl)+' gels of '+fmt1(gl)+' g'+(bc>0?', one every '+Math.round(60*gl/bc)+' min':'')+'</small></div>'+
+   '<div><span>Run · 1:50:16</span><b>'+rt+' g</b><small>about '+Math.ceil(rt/gl)+' gels'+(rc>0?', one every '+Math.round(60*gl/rc)+' min':'')+'</small></div>'+
+   '<div><span>Fluid, bike + run</span><b>'+fmt1((bh+rh)*fl/1000)+' L</b><small>'+fmt1(fl)+' ml per hour</small></div>'+
+   '<div><span>Sodium, bike + run</span><b>'+(Math.round((bh+rh)*na/10)*10)+' mg</b><small>'+fmt1(na)+' mg per hour</small></div></div>'+
+   '<p class="note" style="margin:10px 0 0">Race total: about '+(bt+rt)+' g of carbs.</p>';
+}
+var FEEL=["","Bad","Queasy","OK","Good","Great"];
+function renderFuel(){
+  var L=X().fuel||[], h='<h2 class="th">Fuel</h2>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:2px">Race fueling plan</div><p class="note" style="margin:0 0 4px">Change any number and the race totals update. Starting points are common ranges for a 70.3: carbs 60 to 90 g per hour on the bike and 30 to 60 g on the run, fluid 400 to 800 ml per hour, sodium 300 to 700 mg per hour. They are general guidelines, not medical advice.</p>'+
+   '<div class="g2">'+
+   field("Bike carbs (g/hr)",'<input class="in" type="number" inputmode="decimal" data-f="fp-bc" value="'+esc(fv("fp-bc",70))+'">')+
+   field("Run carbs (g/hr)",'<input class="in" type="number" inputmode="decimal" data-f="fp-rc" value="'+esc(fv("fp-rc",45))+'">')+
+   field("Fluid (ml/hr)",'<input class="in" type="number" inputmode="decimal" data-f="fp-fl" value="'+esc(fv("fp-fl",600))+'">')+
+   field("Sodium (mg/hr)",'<input class="in" type="number" inputmode="decimal" data-f="fp-na" value="'+esc(fv("fp-na",500))+'">')+
+   field("Gel size (g)",'<input class="in" type="number" inputmode="decimal" data-f="fp-gl" value="'+esc(fv("fp-gl",25))+'">')+
+   '</div><div id="fcalc">'+fuelCalc()+'</div></div>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:2px">Race-day order</div>'+
+   '<div class="tl"><span class="tm">3 hr before</span><span>Familiar, carb-rich breakfast and about 500 ml of fluid</span></div>'+
+   '<div class="tl"><span class="tm">15 min before</span><span>One gel with a few sips of water</span></div>'+
+   '<div class="tl"><span class="tm">Bike</span><span>Settle for 10 to 15 min, then start the timer: sip every 10 min and take a gel on your schedule</span></div>'+
+   '<div class="tl"><span class="tm">Run</span><span>Sip at every aid station. First gel around mile 2, then on your schedule</span></div></div>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:2px">Fuel log · '+L.length+' session'+(L.length===1?'':'s')+'</div><p class="note" style="margin:0 0 4px">Log what you ate on long sessions and how your stomach felt. That tells you what to use on race day.</p>'+
+   '<details class="grp" data-g="fuelform"'+(OPEN.fuelform?' open':'')+'><summary><span>Add a session</span></summary><div class="gb"><div class="g2">'+
+   field("Date",'<input class="in" id="ff-date" type="date" value="'+TODAY+'">')+
+   field("Session",'<select class="in" id="ff-sp">'+opts([["Bike","Bike"],["Run","Run"],["Brick","Brick"],["Swim","Swim"]],"Bike")+'</select>')+
+   field("Length (min)",'<input class="in" id="ff-min" type="number" inputmode="decimal">')+
+   field("Carbs (g)",'<input class="in" id="ff-c" type="number" inputmode="decimal">')+
+   field("Fluid (ml)",'<input class="in" id="ff-fl" type="number" inputmode="decimal">')+
+   field("Sodium (mg)",'<input class="in" id="ff-na" type="number" inputmode="decimal">')+
+   '</div>'+field("Stomach",'<select class="in" id="ff-feel">'+opts([[5,"Great"],[4,"Good"],[3,"OK"],[2,"Queasy"],[1,"Bad"]],4)+'</select>')+
+   field("What you ate and drank",'<input class="in" id="ff-note" type="text" placeholder="2 gels, 1 bottle of mix">')+
+   '<button class="btn pri full" data-act="fuel-add">Add to log</button></div></details>';
+  if(!L.length) h+='<p class="empty">No sessions logged yet.</p>';
+  L.forEach(function(e){
+    var parts=[]; if(e.c>0) parts.push(fmt1(e.c)+' g carbs'+(e.min>0?' ('+fmt1(e.c/(e.min/60))+' g/hr)':'')); if(e.fl>0) parts.push(fmt1(e.fl)+' ml'); if(e.na>0) parts.push(fmt1(e.na)+' mg sodium'); if(e.feel) parts.push('stomach '+FEEL[e.feel].toLowerCase());
+    h+='<div class="it"><div><div class="a">'+esc(shortDate(e.date))+' · '+esc(e.sp)+' · '+dur(e.min)+'</div><div class="b">'+esc(parts.join(' · '))+(e.note?'<br>'+esc(e.note):'')+'</div></div><button class="x" data-act="fuel-del" data-id="'+e.id+'" aria-label="Delete">×</button></div>';
+  });
+  h+='</div>';
+  $("t-fuel").innerHTML=h;
+}
+
+/* ----- Gear ----- */
+var GEARCK=[
+ ["gr-bike","Bike",[["svc","Bike serviced and tuned about 4 weeks out"],["tire","New tires and tubes fitted"],["flat","Practiced changing a flat"]]],
+ ["gr-swim","Swim",[["gog","Goggles tested, spare pair packed"],["wet","Wetsuit fitted and swum in at least twice, if using one"],["cold","One or more cold open-water swims done"]]],
+ ["gr-run","Run and kit",[["shoe","Race shoes worn in (30+ miles)"],["suit","Race kit worn on a long session"],["watch","Watch and bike computer set up and charged"],["fuel","Race fuel tested on long sessions"]]]
+];
+function renderGear(){
+  var G=X().gear||[], gc=ckCount(GEARCK), h='<h2 class="th">Gear</h2>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:4px">My gear</div>';
+  if(!G.length) h+='<p class="empty">Nothing here yet. Add your shoes, bike, wetsuit and watch to see when each needs replacing.</p>';
+  G.forEach(function(g){
+    var pct=g.ret>0?Math.min(100,100*g.used/g.ret):0, cls=g.ret>0&&g.used>=g.ret?" over":(pct>=80?" warn":"");
+    h+='<div class="it"><div><div class="a">'+esc(g.name)+' <span class="pill">'+esc(g.type)+'</span></div><div class="b">'+fmt1(g.used)+' '+esc(g.unit)+(g.ret>0?' of '+fmt1(g.ret)+' '+esc(g.unit)+' · '+(g.used>=g.ret?'time to replace':fmt1(g.ret-g.used)+' '+esc(g.unit)+' left'):'')+'</div>'+
+      (g.ret>0?'<div class="pb'+cls+'"><i style="width:'+pct+'%"></i></div>':'')+
+      '<div class="adds"><input class="in" id="gp-'+g.id+'" type="number" inputmode="decimal" placeholder="Add '+esc(g.unit)+'"><button class="btn" data-act="gear-plus" data-id="'+g.id+'">Add</button></div></div><button class="x" data-act="gear-del" data-id="'+g.id+'" aria-label="Delete">×</button></div>';
+  });
+  h+='<details class="grp" data-g="gearform"'+(OPEN.gearform?' open':'')+'><summary><span>Add gear</span></summary><div class="gb">'+
+    field("Name",'<input class="in" id="gg-name" type="text" placeholder="Road shoes, bike, wetsuit">')+
+    '<div class="g2">'+field("Type",'<select class="in" id="gg-type">'+opts([["Shoes","Shoes"],["Bike","Bike"],["Swim","Swim"],["Wearable","Wearable"],["Other","Other"]],"Shoes")+'</select>')+
+    field("Unit",'<select class="in" id="gg-unit">'+opts([["mi","Miles"],["hrs","Hours"]],"mi")+'</select>')+
+    field("Used so far",'<input class="in" id="gg-used" type="number" inputmode="decimal" value="0">')+
+    field("Replace at (optional)",'<input class="in" id="gg-ret" type="number" inputmode="decimal" placeholder="400">')+'</div>'+
+    '<button class="btn pri full" data-act="gear-add">Add gear</button></div></details></div>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:4px">Race-ready checks · '+gc.d+' of '+gc.n+'</div>'+groupsHtml(GEARCK)+'</div>';
+  $("t-gear").innerHTML=h;
+}
+
+/* ----- Records ----- */
+var REC0=[
+ ["swim","Fastest pace","1:56 /100yd","1,750 yd in 34:07","2026-12-19"],["swim","Longest swim","2,187 yd","47:47 · 2:11 /100yd","2026-11-11"],["swim","Sprint pace","1:37 /100yd","4 x 50 m","2026-12-21"],["swim","1 mile non-stop","37:00","2:18 /100m","2026-10-26"],
+ ["bike","Longest ride","41 mi","2:30 · 16.5 mph","2026-09-27"],["bike","25 mile ride","1:29:03","16.8 mph · 117 W","2026-12-04"],["bike","Best 20 min power","133 W","","2026-12-18"],["bike","Best 1 hr power","126 W","","2026-12-18"],
+ ["run","Mile","6:42","","2026-06-03"],["run","2 miles","13:51","","2026-12-10"],["run","5K","23:01","7:25 /mi","2026-11-21"],["run","10K","48:41","7:50 /mi","2026-11-21"],["run","Longest run","10.13 mi","1:22:42 · 8:10 /mi","2026-11-21"]
+];
+var RSP=[["swim","Swim"],["bike","Bike"],["run","Run"],["other","Other"]];
+function renderRec(){
+  var x=X(); if(!x.rec){ x.rec=REC0.map(function(r,i){ return {id:"r"+i,sp:r[0],label:r[1],val:r[2],det:r[3],date:r[4]}; }); save(); }
+  var ed=null; x.rec.forEach(function(r){ if(r.id===REC_EDIT) ed=r; }); if(!ed) REC_EDIT=null;
+  var h='<h2 class="th">Records</h2>';
+  h+='<div class="card"><details class="grp" data-g="recform"'+(OPEN.recform?' open':'')+'><summary><span>'+(ed?'Edit record':'Add a record')+'</span></summary><div class="gb">'+
+    '<div class="g2">'+field("Sport",'<select class="in" id="rc-sp">'+opts(RSP,ed?ed.sp:"run")+'</select>')+field("Date",'<input class="in" id="rc-date" type="date" value="'+esc(ed?ed.date:TODAY)+'">')+'</div>'+
+    field("What",'<input class="in" id="rc-label" type="text" placeholder="Half marathon" value="'+esc(ed?ed.label:"")+'">')+
+    '<div class="g2">'+field("Result",'<input class="in" id="rc-val" type="text" placeholder="1:48:00" value="'+esc(ed?ed.val:"")+'">')+field("Details (optional)",'<input class="in" id="rc-det" type="text" placeholder="8:15 /mi" value="'+esc(ed?ed.det:"")+'">')+'</div>'+
+    '<button class="btn pri full" data-act="rec-save">'+(ed?'Save changes':'Add record')+'</button>'+
+    (ed?'<div class="row" style="margin:8px 0 0"><button class="btn" data-act="rec-cancel">Cancel</button><button class="btn" data-act="rec-del" data-id="'+ed.id+'">Delete record</button></div>':'')+
+    '</div></details>'+
+    '<p class="note" style="margin:0">Tap any record to edit it. They start from your Strava best efforts.</p></div>';
+  RSP.forEach(function(s){
+    var list=x.rec.filter(function(r){return r.sp===s[0];}); if(!list.length) return;
+    h+='<div class="card"><div class="num" style="padding:0"><div class="hd'+(P[s[0]]?' s-'+s[0]:'')+'">'+(P[s[0]]?ic(s[0]):'')+'<span style="color:var(--ink)">'+s[1]+'</span></div>';
+    list.forEach(function(r){
+      h+='<button class="it" data-act="rec-edit" data-id="'+r.id+'"><div><div class="a">'+esc(r.label)+'</div>'+(r.det?'<div class="b">'+esc(r.det)+'</div>':'')+'</div><div class="r">'+esc(r.val)+'<small>'+esc(shortDate(r.date))+'</small></div></button>';
+    });
+    h+='</div></div>';
+  });
+  $("t-rec").innerHTML=h;
+}
+
+/* ----- Venice ----- */
+var TODO=[["ven-todo","Trip to-do",[["reg","Confirm registration"],["guide","Read the athlete guide: cut-offs, wetsuit rule, transition times"],["fl","Book flights"],["ht","Book a hotel near Jesolo"],["bk","Plan how the bike travels (bike case, shipping or rental)"],["air","Plan the trip from the airport to Jesolo"],["pk","Plan check-in and packet pickup"],["ret","Book the return trip"]]]];
+function renderVen(){
+  var tc=ckCount(TODO), h='<h2 class="th">Venice</h2>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:2px">IRONMAN 70.3 Venice-Jesolo</div><p class="note" style="margin:0 0 4px">Lido di Jesolo, Italy · Saturday April 24, 2027</p>'+
+   '<div class="kv"><span class="k s-swim">Swim</span><span class="v">1.9 km · 1.2 mi<small>One counterclockwise loop in the Adriatic, starting on the beach by the lighthouse at the Jesolo and Cavallino border.</small></span><span class="d"></span></div>'+
+   '<div class="kv"><span class="k s-bike">Bike</span><span class="v">90 km · 56 mi<small>One flat loop with long straights: lagoon roads to Cavallino, back through Jesolo, Cortellazzo (bridge of boats) and Eraclea, then back to Jesolo. About 96 m (315 ft) of climbing.</small></span><span class="d"></span></div>'+
+   '<div class="kv"><span class="k s-run">Run</span><span class="v">21.1 km · 13.1 mi<small>Three loops of about 7 km (4.4 mi): a shaded avenue, then the promenade by the lighthouse beach to a turnaround. The last lap finishes on the beach.</small></span><span class="d"></span></div>'+
+   '<div class="kv"><span class="k">Water</span><span class="v">About 17°C · 63°F<small>Cold for a pool swimmer. Plan at least one open-water practice and check the wetsuit rule in the athlete guide.</small></span><span class="d"></span></div>'+
+   '<div class="kv"><span class="k">Weather</span><span class="v">Highs 13-21°C · 55-70°F<small>Lows 7-13°C · 45-55°F. These are April 24 readings from 2022 to 2026.</small></span><span class="d"></span></div>'+
+   '<div class="kv"><span class="k">Cut-offs</span><span class="v">Check the athlete guide<small>I did not find them on the pages I read. IRONMAN 70.3 races usually use about 1:10 for the swim, 5:30 for swim plus bike, and 8:30 overall, so confirm these for Venice.</small></span><span class="d"></span></div>'+
+   '<p class="note" style="margin:8px 0 0">Course details come from finishers.com and raceraves.com. Dates and details can change, so check ironman.com before you book.</p></div>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:2px">My trip details</div><p class="note" style="margin:0 0 4px">Only saved on this device, like the rest of your progress.</p>'+
+   '<div class="g2">'+field("Bib number",'<input class="in" type="text" data-f="tv-bib" value="'+esc(fv("tv-bib"))+'">')+field("Wave / start time",'<input class="in" type="text" data-f="tv-wave" value="'+esc(fv("tv-wave"))+'">')+'</div>'+
+   field("Check-in / packet pickup",'<input class="in" type="text" data-f="tv-pickup" value="'+esc(fv("tv-pickup"))+'">')+
+   field("Flights",'<input class="in" type="text" data-f="tv-flight" value="'+esc(fv("tv-flight"))+'">')+
+   field("Hotel",'<input class="in" type="text" data-f="tv-hotel" value="'+esc(fv("tv-hotel"))+'">')+
+   field("Hotel address",'<input class="in" type="text" data-f="tv-addr" value="'+esc(fv("tv-addr"))+'">')+
+   field("Bike travel plan",'<input class="in" type="text" data-f="tv-bike" value="'+esc(fv("tv-bike"))+'">')+
+   field("Notes",'<textarea class="in" data-f="tv-notes">'+esc(fv("tv-notes"))+'</textarea>')+'</div>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:4px">Trip to-do · '+tc.d+' of '+tc.n+'</div><div>'+TODO[0][2].map(function(it){ var on=isCk("ven-todo."+it[0]); return '<button class="cl'+(on?' on':'')+'" data-ck="ven-todo.'+it[0]+'" aria-pressed="'+on+'"><span class="box">'+ic("check")+'</span><span class="t">'+esc(it[1])+'</span></button>'; }).join("")+'</div></div>';
+  $("t-ven").innerHTML=h;
+}
+
+/* ----- tab switching + events ----- */
+var RENDER={race:renderRace,fuel:renderFuel,gear:renderGear,rec:renderRec,ven:renderVen};
+function renderTab(n){ if(RENDER[n]) RENDER[n](); }
+function buildTabs(){
+  $("tabs").innerHTML=TABS.map(function(p){ return '<button data-t="'+p[0]+'" role="tab" aria-selected="false">'+p[1]+'</button>'; }).join("");
+}
+function showTab(n){
+  cur=n;
+  TABS.forEach(function(p){ var s=$("t-"+p[0]); if(s) s.hidden=(p[0]!==n); });
+  var bar=$("tabs");
+  Array.prototype.forEach.call(bar.querySelectorAll("button"),function(b){
+    var on=b.dataset.t===n; b.classList.toggle("on",on); b.setAttribute("aria-selected",on?"true":"false");
+    if(on) bar.scrollLeft=b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2;
+  });
+  renderTab(n); window.scrollTo(0,0);
+}
+document.addEventListener("toggle",function(e){ var d=e.target; if(d&&d.tagName==="DETAILS"&&d.dataset&&d.dataset.g) OPEN[d.dataset.g]=d.open; },true);
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button"); if(!t) return;
+  if(t.dataset.t){ showTab(t.dataset.t); return; }
+  if(t.dataset.ck){ togCk(t.dataset.ck); renderTab(cur); return; }
+  var a=t.dataset.act; if(!a) return;
+  var x=X();
+  if(a==="fuel-add"){
+    var min=num($("ff-min").value); if(min<=0){ toast("Add the length in minutes"); return; }
+    x.fuel=x.fuel||[]; x.fuel.unshift({id:uid(),date:$("ff-date").value||TODAY,sp:$("ff-sp").value,min:min,c:num($("ff-c").value),fl:num($("ff-fl").value),na:num($("ff-na").value),feel:parseInt($("ff-feel").value,10)||0,note:$("ff-note").value.trim()});
+    save(); OPEN.fuelform=false; renderTab("fuel"); toast("Logged"); return;
+  }
+  if(a==="fuel-del"){ if(!armed(t)) return; x.fuel=(x.fuel||[]).filter(function(r){return r.id!==t.dataset.id;}); save(); renderTab("fuel"); return; }
+  if(a==="gear-add"){
+    var nm=$("gg-name").value.trim(); if(!nm){ toast("Give it a name"); return; }
+    x.gear=x.gear||[]; x.gear.push({id:uid(),name:nm,type:$("gg-type").value,unit:$("gg-unit").value,used:num($("gg-used").value),ret:num($("gg-ret").value)});
+    save(); OPEN.gearform=false; renderTab("gear"); toast("Added"); return;
+  }
+  if(a==="gear-plus"){
+    var inp=$("gp-"+t.dataset.id), v=num(inp&&inp.value); if(v<=0) return;
+    (x.gear||[]).forEach(function(g){ if(g.id===t.dataset.id) g.used=Math.round((g.used+v)*10)/10; });
+    save(); renderTab("gear"); toast("Updated"); return;
+  }
+  if(a==="gear-del"){ if(!armed(t)) return; x.gear=(x.gear||[]).filter(function(g){return g.id!==t.dataset.id;}); save(); renderTab("gear"); return; }
+  if(a==="rec-edit"){ REC_EDIT=t.dataset.id; OPEN.recform=true; renderTab("rec"); window.scrollTo(0,0); return; }
+  if(a==="rec-cancel"){ REC_EDIT=null; OPEN.recform=false; renderTab("rec"); return; }
+  if(a==="rec-del"){ if(!armed(t)) return; x.rec=x.rec.filter(function(r){return r.id!==REC_EDIT;}); REC_EDIT=null; OPEN.recform=false; save(); renderTab("rec"); return; }
+  if(a==="rec-save"){
+    var lb=$("rc-label").value.trim(), vl=$("rc-val").value.trim(); if(!lb||!vl){ toast("Add what it was and the result"); return; }
+    var rec={sp:$("rc-sp").value,label:lb,val:vl,det:$("rc-det").value.trim(),date:$("rc-date").value||TODAY};
+    if(REC_EDIT){ x.rec.forEach(function(r){ if(r.id===REC_EDIT){ r.sp=rec.sp; r.label=rec.label; r.val=rec.val; r.det=rec.det; r.date=rec.date; } }); }
+    else{ rec.id=uid(); x.rec.unshift(rec); }
+    REC_EDIT=null; OPEN.recform=false; save(); renderTab("rec"); toast("Saved"); return;
+  }
+});
+document.addEventListener("input",function(e){
+  var el=e.target, f=el.dataset&&el.dataset.f; if(!f) return;
+  setF(f,el.value);
+  if(f.indexOf("fp-")===0){ var fc=$("fcalc"); if(fc) fc.innerHTML=fuelCalc(); }
+  if(f==="startTime"){ var tb=$("tlbox"); if(tb) tb.innerHTML=tlHtml(); }
+  toast("Saved");
+});
+buildTabs();
+
+renderLegend(); renderAll(); showTab("plan");
 /* self-update check (only in the hosted copy, which carries an app-version tag) */
 (function(){
   var m=document.querySelector('meta[name="app-version"]'); if(!m) return;
