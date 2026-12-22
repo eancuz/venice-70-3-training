@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-22.3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-22.4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <title>Venice 70.3 Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -629,7 +629,7 @@ var PACK=[
  ["pk-fuel","Fuel",[["bk","Breakfast food"],["gel","Gels and chews"],["el","Electrolytes or drink mix"]]],
  ["pk-adm","Travel and admin",[["id","Passport or ID"],["reg","Registration confirmation"],["tech","Watch, phone and chargers"],["tow","Towel and warm clothes for after"],["sc","Sunscreen"]]]
 ];
-var TL=[[-210,"Wake up and eat your usual breakfast"],[-150,"Leave for the venue"],[-120,"Set up your transition area. Check tires, bottles and shoes"],[-75,"Last bathroom stop and bag drop-off"],[-45,"Wetsuit on, easy warm-up, sip fluids"],[-15,"One gel, then line up for your wave"],[0,"Swim start"]];
+var TL=[[-240,"Wake up and eat your usual breakfast"],[-180,"Leave for the venue. It is a 1 hour drive, so you arrive about 2 hours before the start"],[-120,"Set up your transition area. Check tires, bottles and shoes"],[-75,"Last bathroom stop and bag drop-off"],[-45,"Wetsuit on, easy warm-up, sip fluids"],[-15,"One gel, then line up for your wave"],[0,"Swim start"]];
 function fmtClock(min){ min=((min%1440)+1440)%1440; var h=Math.floor(min/60), m=min%60, ap=h>=12?"PM":"AM"; h=h%12||12; return h+":"+pad2(m)+" "+ap; }
 function tlHtml(){
   var st=fv("startTime"), base=/^\d\d:\d\d$/.test(st)?parseInt(st.slice(0,2),10)*60+parseInt(st.slice(3),10):null;
