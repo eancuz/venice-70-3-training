@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-22.10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-24.1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#C8102E"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <title>Road to Venice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -214,6 +214,12 @@ textarea.in{min-height:84px}
 .adds{display:flex;gap:8px;margin-top:8px}
 .adds .in{max-width:130px}
 .goalrow .a{color:var(--accent)}
+.mapbtn{display:block;width:100%;padding:0;border:0;background:none}
+.mapimg{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.mapov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.93);overflow:auto;-webkit-overflow-scrolling:touch;display:none}
+.mapov.on{display:block}
+.mapov img{width:240vw;max-width:none;display:block;margin:calc(64px + env(safe-area-inset-top)) 0 40px}
+.mapov .x{position:fixed;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:61;border:1px solid rgba(255,255,255,.4);background:rgba(20,24,30,.9);color:#fff;border-radius:99px;padding:8px 16px;font-family:var(--f-head);font-size:17px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .toast.show{opacity:1}
 .btn.full{width:100%;margin-top:12px}
@@ -301,6 +307,7 @@ textarea.in{min-height:84px}
   <button class="btn theme" id="theme">Switch light / dark</button>
   </section>
   <div class="note" id="ver" style="text-align:center"></div>
+  <div class="mapov" id="mapov"><button class="x" data-mapx="1">Close</button><img src="venice-map.jpg" alt="Course map, zoomed"></div>
   <div class="toast" id="toast" role="status"></div>
 </div>
 
@@ -804,6 +811,8 @@ function renderRec(){
 var TODO=[["ven-todo","Race logistics",[["reg","Confirm registration"],["guide","Read the athlete guide: cut-offs, wetsuit rule, transition times"],["pk","Plan Thursday athlete check-in and bib pickup (1 hour drive)"],["fr","Plan Friday bike and transition check-in (1 hour drive)"],["bk","Plan how the bike gets there (car rack or bike bag)"],["park","Check parking and the route for race morning"],["car","Pack the car the night before"]]]];
 function renderVen(){
   var tc=ckCount(TODO), h='<h2 class="th">Venice</h2>';
+  h+='<div class="card"><div class="kick" style="margin-bottom:8px">Course map</div><button class="mapbtn" data-map="1" aria-label="Open the course map full screen"><img class="mapimg" src="venice-map.jpg" alt="Map of the IRONMAN 70.3 Venice-Jesolo swim, bike and run courses"></button>'+
+   '<p class="note" style="margin:8px 0 0">Tap the map to zoom, then drag to look around. It is an unofficial overview made with AI from public course information. Its elevation (about 45 m of climbing) is lower than the 96 m I found on other sites, so use the official map in the athlete guide for turns and aid stations.</p></div>';
   h+='<div class="card"><div class="kick" style="margin-bottom:2px">IRONMAN 70.3 Venice-Jesolo</div><p class="note" style="margin:0 0 4px">Lido di Jesolo, Italy · Saturday April 24, 2027</p>'+
    '<div class="kv"><span class="k s-swim">Swim</span><span class="v">1.9 km · 1.2 mi<small>One counterclockwise loop in the Adriatic, starting on the beach by the lighthouse at the Jesolo and Cavallino border.</small></span><span class="d"></span></div>'+
    '<div class="kv"><span class="k s-bike">Bike</span><span class="v">90 km · 56 mi<small>One flat loop with long straights: lagoon roads to Cavallino, back through Jesolo, Cortellazzo (bridge of boats) and Eraclea, then back to Jesolo. About 96 m (315 ft) of climbing.</small></span><span class="d"></span></div>'+
@@ -898,5 +907,11 @@ renderLegend(); renderAll(); showTab("plan");
   }catch(e){}
 })();
 })();
+
+document.addEventListener("click",function(e){
+  var o=document.getElementById("mapov"); if(!o) return;
+  if(e.target.closest("[data-map]")){ o.classList.add("on"); document.body.style.overflow="hidden"; o.scrollTop=0; o.scrollLeft=0; }
+  else if(e.target.closest("[data-mapx]")||e.target===o){ o.classList.remove("on"); document.body.style.overflow=""; }
+});
 </script>
 </body></html>
