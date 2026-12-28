@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-28.2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#060A14"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="2026-12-28.3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Venice 70.3"><meta name="theme-color" content="#060A14"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <title>Road to Venice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -345,6 +345,41 @@ details.prev summary{font-size:14px}
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 input[type=time].in,input[type=date].in{display:block;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:center}
+
+/* race playbook */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.seg button{border:0;background:none;border-radius:12px;padding:9px 4px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.pbhero .pbh{font-family:var(--f-head);font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.glance .gl{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:9px 6px;text-align:center;font-size:11px;color:var(--muted)}
+.glance .gl b{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.glance .gl span{display:block;font-family:var(--f-head);font-size:22px;font-weight:700;color:var(--ink);line-height:1.15;min-height:25px}
+.glance .gl small{display:block;line-height:1.25;margin-top:2px}
+.glance .gl.race{background:linear-gradient(150deg,var(--accent),var(--accent2));border-color:transparent;color:var(--on-accent)}.glance .gl.race b,.glance .gl.race span{color:var(--on-accent)}
+.pbs>summary{padding:14px 14px}
+.pbn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);font-family:var(--f-head);font-weight:700}
+.pbt{min-width:0;display:block}.pbt b{display:block;font-family:var(--f-head);font-size:16.5px;letter-spacing:-.01em;line-height:1.2}.pbt small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:2px}
+.pbs[open]>summary{padding-bottom:6px}
+.pic{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:8px;margin:6px 0 10px}
+.pics{width:100%;height:auto;display:block}.pt{font-size:11px;fill:var(--ink);font-weight:600;font-family:var(--f-body)}.pt2{font-size:9.5px;fill:var(--muted);font-family:var(--f-body)}.cn{font-size:10px;font-weight:700;fill:var(--on-accent);font-family:var(--f-body)}.cb{font-size:11px;font-weight:700;fill:#0B1530;font-family:var(--f-body)}
+.lg{list-style:none;margin:0 0 6px;padding:0}.lg li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px}.lg li span{flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:11.5px;font-weight:700;margin-top:1px}
+.pbnote{margin:6px 0 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--bike) 12%,transparent);border:1px solid color-mix(in srgb,var(--bike) 45%,transparent);font-size:13.5px}
+.packet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}.packet>div{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font-size:12.5px;font-weight:600}
+.packet>div span{display:grid;place-items:center;margin:0 auto 6px;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.packet .b3{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px}.dotb{width:16px;height:16px;border-radius:50%;display:inline-block}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bags3{display:grid;gap:10px;margin:6px 0 4px}.bagc{background:var(--soft);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.bagh{background:var(--bc);padding:10px 14px;display:flex;align-items:baseline;gap:10px;color:#fff}.bagh small{opacity:.9;font-size:12px}.bagn{font-family:var(--f-head);font-weight:700;font-size:17px}
+.bagc:nth-child(3) .bagh{color:#0B1530}
+.bagr{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line)}.bagr:first-of-type{border-top:0}
+.bn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)}
+.bi{flex:none;color:var(--accent2)}.bt b{display:block;font-size:14px}.bt small{display:block;color:var(--muted);font-size:12.5px}
+.bagf{margin:0;padding:9px 14px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line)}
+.gate{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin:6px 0 10px}.gate .gh{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+.gate .gr{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:14px}.gate .gr span{flex:none;width:20px;height:20px;border-radius:6px;background:var(--done);color:var(--on-accent);display:grid;place-items:center;font-size:12px;font-weight:700}
+.flowc{margin:6px 0 10px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--soft)}.flowh{padding:9px 14px;font-family:var(--f-head);font-weight:700;background:color-mix(in srgb,var(--fc) 22%,transparent);color:var(--ink);border-left:4px solid var(--fc)}
+.fs{display:flex;gap:10px;align-items:flex-start;padding:8px 14px;border-top:1px solid var(--line);font-size:14px}.fs span{flex:none;width:20px;height:20px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted);margin-top:1px}
+.ckl .cl{padding:10px 0}
 </style>
 <script>try{var __t=localStorage.getItem("venice703.theme");if(__t)document.documentElement.setAttribute("data-theme",__t);}catch(e){}</script>
 
@@ -805,7 +840,7 @@ var PACK=[
  ["pk-fuel","Fuel",[["bk","Breakfast food"],["gel","Gels and chews"],["el","Electrolytes or drink mix"]]],
  ["pk-adm","Travel and admin",[["id","Passport or ID"],["reg","Registration confirmation"],["tech","Watch, phone and chargers"],["tow","Towel and warm clothes for after"],["sc","Sunscreen"]]]
 ];
-var TL=[[-240,"Wake up and eat your usual breakfast"],[-180,"Leave for the venue. It is a 1 hour drive, so you arrive about 2 hours before the start"],[-120,"Set up your transition area. Check tires, bottles and shoes"],[-75,"Last bathroom stop and bag drop-off"],[-45,"Wetsuit on, easy warm-up, sip fluids"],[-15,"One gel, then line up for your wave"],[0,"Swim start"]];
+var TL=[[-240,"Wake up and eat your usual breakfast"],[-180,"Leave for the venue. It is a 1 hour drive"],[-130,"Arrive, park and walk to transition. Put the timing chip on your left ankle"],[-105,"Transition opens (5:30 in the guide). Check tires, bottles, nutrition, computer and the bags on their hangers"],[-75,"Last bathroom stop. Wetsuit on to the waist"],[-60,"Street clothes into the white bag and drop it in the white bags area"],[-45,"Wetsuit up, easy warm-up, sip fluids"],[-25,"Walk to the swim start and find your starting box"],[-15,"One gel, a few sips, then wait for your wave"],[0,"Swim start"]];
 function fmtClock(min){ min=((min%1440)+1440)%1440; var h=Math.floor(min/60), m=min%60, ap=h>=12?"PM":"AM"; h=h%12||12; return h+":"+pad2(m)+" "+ap; }
 function tlHtml(){
   var st=fv("startTime"), base=/^\d\d:\d\d$/.test(st)?parseInt(st.slice(0,2),10)*60+parseInt(st.slice(3),10):null;
@@ -822,24 +857,23 @@ function legGroup(id,title,goal,items,icn){
 }
 function renderRace(){
   var pk=ckCount(PACK), gc=ckCount(GEARCK);
-  var h='<h2 class="th">Race Day</h2>';
-  h+='<div class="card"><div class="kick" style="margin-bottom:6px">Race plan · Sat Apr 24, 2027</div><div class="goalbox"><div class="gl">Sub 6 hrs</div>'+
+  var h='<h2 class="th">Race Day</h2>'+rvBar(); if(RV==="play") h+=playbookHtml();
+  if(RV==="plan") h+='<div class="card"><div class="kick" style="margin-bottom:6px">Race plan · Sat Apr 24, 2027</div><div class="goalbox"><div class="gl">Sub 6 hrs</div>'+
     '<div class="gg"><div><span>Swim</span><b>40:14</b><small>1:54 /100yd</small></div><div><span>Bike</span><b>3:06:40</b><small>18.0 mph</small></div><div><span>Run</span><b>1:50:16</b><small>8:25 /mi</small></div></div></div>'+
     legGroup("leg-swim","Swim","1.2 mi",["Start steady: the first 200 yd about 3 sec per 100 yd slower than goal pace, then settle into 1:54 /100yd.","Sight every 6 to 8 strokes, the same as in training.","The water is cold (about 63°F). Splash your face and breathe out before the start.","Leave the water easy: heart rate down, goggles up, wetsuit half off."],"swim")+
     legGroup("leg-bike","Bike","56 mi",["Settle for the first 20 minutes and keep heart rate at or under about 150 bpm (77%), where your long rides have sat.","Ride by effort, not speed. Wind on a flat course changes your speed, so watch heart rate and power.","Eat and drink on a timer (see the Fuel tab).","Spin easy for the last mile and loosen your legs for the run."],"bike")+
     legGroup("leg-run","Run","13.1 mi",["Miles 1 and 2 at 8:30 to 8:40 /mi, even if it feels easy off the bike.","Then settle at 8:25 /mi and keep heart rate at or under about 165 bpm (85%) until mile 10.","Last 5K: pick up the pace only if your form is still good."],"run")+
     '<details class="grp" data-g="leg-t"'+(OPEN["leg-t"]?' open':'')+'><summary><span>Transitions and buffer</span><span class="cnt">22:50</span></summary><div class="gb"><ul class="pl"><li>The three legs add up to 5:37:10, which leaves 22:50 under 6 hours.</li><li>A rough split: about 5 min in T1, 3 min in T2, and about 15 min of slack for a slower swim, a flat tire or a hot run.</li></ul></div></details>'+
     '<p class="note" style="margin:6px 0 0">This is a starting plan built from your training numbers. Your coach or I can adjust it.</p></div>';
-  h+='<div class="card"><div class="kick" style="margin-bottom:4px">Coach\'s notes</div>'+
+  if(RV==="plan") h+='<div class="card"><div class="kick" style="margin-bottom:4px">Coach\'s notes</div>'+
     legGroup("coach-bike","Bike goal check","Thu Feb 4",["Your goal is 18.0 mph (3:06:40). You told me your best is close to 18 mph for 2 hours, and that all out you could hold about 19 mph for 2 to 3 hours. So 18 mph is near the top of what you have done, and the race asks for it for over 3 hours, then a half marathon.","Week 6 Thursday (Feb 4) is the real test: 2 x 20 min, as steady as you can hold. Log your average speed and heart rate in Records. Around 18.5 mph with a heart rate under 165 means 18 is realistic. Around 18.0 mph means plan on about 17.5 (3:12). Under 17.5 means plan on 17.","At 17.5 mph you still have about 17 minutes of buffer for transitions. At 17 mph it is tight: both transitions together must stay under about 11 minutes. I did not change your race goal.","Your Strava outdoor rides show 16 to 17 mph and your 18 mph ride is not in there, so log that 2-hour ride in Records if you can."],"bike")+
     legGroup("coach-spd","Bike speeds and cadence","How to use",["All bike speeds assume flat, calm roads. In wind, on hills or in traffic, hold the heart rate and effort instead of the speed.","Your watch gives you speed, and the Garmin 540 will too. Heart rate is the check: easy rides under 136 bpm, long rides 135 to 148, sweet spot 145 to 158, threshold 155 to 168.","Cadence: until you have the sensor, ride smooth and light and avoid mashing big gears. With the sensor, aim for 85 to 95 RPM on intervals and 80 to 90 on long rides.","No power meter needed. Your old watt targets were turned into speeds using your own numbers."],"bike")+
     legGroup("coach-wet","Wetsuit practice","Before Mar 13",["Venice water is about 17°C (63°F), so you will wear a wetsuit. Swim in it at least once before race day, two or three times is better. Ask your pool if they allow wetsuit swims.","The Saturday Mar 13 race simulation is the best time to wear it for the full 1.2 miles.","Practice taking it off fast: pull it down to your hips in the water, then step out of the legs."],"swim")+
     legGroup("coach-run","Why no long run","Run",["Saturday is your long bike plus a brick run, and Sunday is off. That is on purpose. It keeps the week manageable.","Do not add extra runs. The brick runs teach your legs to run tired, which matters most for 13.1 miles.","Keep easy runs at 116 to 136 bpm even when it feels too slow. That is what builds the engine."],"run")+
     legGroup("coach-miss","If you miss sessions","Rule",["Miss one or two sessions: skip them and carry on. Never double up to make them up.","Sick or hurt: rest until you feel normal, then pick up at the current week. A few days off costs very little fitness.","Miss a whole week: repeat the week before it, do not jump ahead."],"rest")+
     '</div>';
-  h+='<div class="card"><div class="kick" style="margin-bottom:6px">Race morning</div><label class="f" for="st" style="margin-top:0">My swim start time</label><input class="in" id="st" type="time" data-f="startTime" value="'+esc(fv("startTime"))+'"><p class="note" style="margin:6px 0 4px">Enter your wave time and the times below fill in. It is a template, so check transition and bag-drop times in the athlete guide.</p><div id="tlbox">'+tlHtml()+'</div></div>';
-  h+='<div class="card"><div class="kick" style="margin-bottom:4px">Race-ready checks · '+gc.d+' of '+gc.n+'</div>'+groupsHtml(GEARCK)+'</div>';
-  h+='<div class="card"><div class="kick" style="margin-bottom:4px">Packing list · '+pk.d+' of '+pk.n+' packed</div>'+groupsHtml(PACK)+'</div>';
+  if(RV==="check") h+='<div class="card"><div class="kick" style="margin-bottom:4px">Race-ready checks · '+gc.d+' of '+gc.n+'</div>'+groupsHtml(GEARCK)+'</div>';
+  if(RV==="check") h+='<div class="card"><div class="kick" style="margin-bottom:4px">Packing list · '+pk.d+' of '+pk.n+' packed</div>'+groupsHtml(PACK)+'</div>';
   $("t-race").innerHTML=h;
 }
 
@@ -975,6 +1009,142 @@ function renderVen(){
   h+='<div class="card"><div class="kick" style="margin-bottom:4px">Race logistics · '+tc.d+' of '+tc.n+'</div><div>'+TODO[0][2].map(function(it){ var on=isCk("ven-todo."+it[0]); return '<button class="cl'+(on?' on':'')+'" data-ck="ven-todo.'+it[0]+'" aria-pressed="'+on+'"><span class="box">'+ic("check")+'</span><span class="t">'+esc(it[1])+'</span></button>'; }).join("")+'</div></div>';
   $("t-ven").innerHTML=h;
 }
+
+/* ===== Race weekend playbook: order, timing, pictures ===== */
+var RV="play";
+function ico(k){
+  var P={
+   helmet:'<path d="M3 16a9 9 0 0 1 18 0z"/><path d="M8 11l2 5M13 9l1 7"/>',
+   shoe:'<path d="M3 18h17l1.5-3.5-5-1.2-2.5-4-3 2-5-1.3z"/>',
+   glasses:'<circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M10.5 13h3"/>',
+   towel:'<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16M4 14h16"/>',
+   socks:'<path d="M9 4h6v8l4 4v3H8v-3z"/>',
+   bib:'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8"/>',
+   gel:'<rect x="9" y="3" width="6" height="18" rx="2"/><path d="M9 8h6"/>',
+   cap:'<path d="M4 15a8 8 0 0 1 16 0z"/><path d="M12 15h10"/>',
+   shirt:'<path d="M8 4L3 8l3 3 2-1v10h8V10l2 1 3-3-5-4a4 4 0 0 1-8 0z"/>',
+   flip:'<path d="M4 19c0-7 3-12 6-12s6 5 6 12z"/><path d="M10 7v5"/>',
+   phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+   bottle:'<path d="M10 3h4v3l2 3v12H8V9l2-3z"/>',
+   wet:'<path d="M8 4L5 7v13h5v-6h4v6h5V7l-3-3-4 3z"/>',
+   jacket:'<path d="M8 4L3 8l3 3 2-1v10h8V10l2 1 3-3-5-4"/><path d="M12 4v16"/>',
+   chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+   band:'<circle cx="12" cy="12" r="7"/><path d="M12 5v14"/>',
+   id:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M13 10h5M13 14h4"/>',
+   cap2:'<path d="M5 18a7 7 0 0 1 14 0z"/>',
+   bagi:'<path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+   sticker:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>'
+  };
+  return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(P[k]||P.bagi)+'</svg>';
+}
+function bagCard(col,name,sub,rows,foot){
+  var h='<div class="bagc"><div class="bagh" style="--bc:'+col+'"><span class="bagn">'+name+'</span><small>'+sub+'</small></div>';
+  rows.forEach(function(r,i){ h+='<div class="bagr"><span class="bn">'+(i+1)+'</span><span class="bi">'+ico(r[0])+'</span><span class="bt"><b>'+r[1]+'</b>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</span></div>'; });
+  return h+(foot?'<p class="bagf">'+foot+'</p>':'')+'</div>';
+}
+function cal(n,x,y){ return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="var(--accent)"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" class="cn">'+n+'</text>'; }
+function ln(x1,y1,x2,y2){ return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="3 2"/>'; }
+function bikeBase(){
+  var w='stroke="var(--muted)" stroke-width="3" fill="none"', f='stroke="var(--ink)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  return '<circle cx="70" cy="150" r="34" '+w+'/><circle cx="250" cy="150" r="34" '+w+'/><circle cx="70" cy="150" r="3" fill="var(--muted)"/><circle cx="250" cy="150" r="3" fill="var(--muted)"/>'+
+   '<path d="M70 150L140 150L122 98L70 150M122 98L226 104L140 150M226 104L250 150" '+f+'/>'+
+   '<path d="M122 98L117 80" '+f+'/><path d="M102 79L134 79" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>'+
+   '<path d="M226 104L228 92L268 90M232 92L240 106" '+f+'/><circle cx="140" cy="150" r="6" fill="none" stroke="var(--muted)" stroke-width="2.5"/>';
+}
+function picBikeStickers(){
+  return '<svg class="pics" viewBox="0 0 330 200" role="img" aria-label="Where the stickers go">'+bikeBase()+
+   '<rect x="110" y="84" width="9" height="13" rx="1.5" fill="var(--accent2)"/><rect x="118" y="84" width="9" height="13" rx="1.5" fill="var(--accent2)" opacity=".6"/>'+
+   ln(118,84,118,50)+cal(1,118,42)+
+   '<rect x="226" y="76" width="22" height="10" rx="2" fill="var(--accent2)" opacity=".85"/>'+ln(237,76,237,50)+cal(2,237,42)+
+   '<text x="165" y="22" class="pt" text-anchor="middle">Bike, seen from the side</text></svg>';
+}
+function picHelmetBags(){
+  var bag=function(x,fill,st,lab,sub){ return '<rect x="'+x+'" y="24" width="64" height="70" rx="9" fill="'+fill+'" stroke="'+st+'" stroke-width="1.5"/><path d="M'+(x+10)+' 24q22-10 44 0" stroke="'+st+'" stroke-width="2" fill="none"/>'+
+    '<rect x="'+(x+8)+'" y="32" width="48" height="16" rx="2" fill="#fff"/><text x="'+(x+32)+'" y="44" text-anchor="middle" class="cb">#</text>'+
+    '<text x="'+(x+32)+'" y="108" text-anchor="middle" class="pt">'+lab+'</text><text x="'+(x+32)+'" y="120" text-anchor="middle" class="pt2">'+sub+'</text>'; };
+  return '<svg class="pics" viewBox="0 0 330 200" role="img" aria-label="Helmet, bag and bib stickers">'+
+   '<path d="M20 84A44 44 0 0 1 108 84L108 92Q64 106 20 92Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/><path d="M36 56L46 78M64 48L64 76M92 56L82 78" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/>'+
+   '<rect x="46" y="84" width="36" height="13" rx="2" fill="var(--accent2)"/><text x="64" y="94" text-anchor="middle" class="cb">#</text>'+
+   ln(64,84,64,58)+cal(3,64,50)+'<text x="64" y="120" text-anchor="middle" class="pt">Helmet front</text>'+
+   bag(122,'#2F6BFF','#1B3FA8','Blue','bike')+bag(192,'#E5484D','#9B1C22','Red','run')+bag(262,'#F2F5FB','var(--muted)','White','street clothes')+
+   cal(4,154,16)+ln(154,25,154,26)+
+   '<rect x="20" y="152" width="290" height="8" rx="4" fill="var(--muted)" opacity=".55"/><rect x="140" y="138" width="50" height="34" rx="3" fill="#fff" stroke="var(--muted)"/><text x="165" y="160" text-anchor="middle" class="cb">123</text>'+
+   cal(5,112,155)+'<text x="165" y="190" text-anchor="middle" class="pt">Race belt with your bib, worn on the run</text>'+
+   '</svg>';
+}
+function picBikeSetup(){
+  return '<svg class="pics" viewBox="0 0 330 200" role="img" aria-label="Where things go on the bike">'+bikeBase()+
+   '<rect x="90" y="81" width="14" height="9" rx="2.5" fill="var(--bike)"/>'+ln(97,81,70,52)+cal(1,66,46)+
+   '<rect x="110" y="84" width="9" height="13" rx="1.5" fill="var(--accent2)"/><rect x="118" y="84" width="9" height="13" rx="1.5" fill="var(--accent2)" opacity=".6"/>'+ln(118,84,124,52)+cal(2,126,46)+
+   '<rect x="-5" y="-12" width="10" height="24" rx="3" transform="translate(181 118) rotate(62)" fill="var(--swim)"/>'+ln(181,112,190,66)+cal(3,192,58)+
+   '<rect x="158" y="93" width="26" height="6" rx="2" fill="var(--run)"/><rect x="190" y="95" width="18" height="6" rx="2" fill="var(--run)"/>'+ln(172,93,238,50)+cal(4,242,44)+
+   '<rect x="238" y="79" width="28" height="7" rx="3.5" fill="var(--swim)"/>'+ln(262,79,290,60)+cal(5,294,52)+
+   '<rect x="219" y="76" width="14" height="9" rx="2" fill="var(--lift)"/>'+ln(226,76,226,66)+cal(6,226,58)+
+   '</svg>';
+}
+function picTransition(){
+  var rk='';for(var i=0;i<4;i++) rk+='<rect x="'+(116+i*20)+'" y="76" width="12" height="42" rx="2" fill="var(--soft)" stroke="var(--muted)"/>';
+  return '<svg class="pics" viewBox="0 0 340 210" role="img" aria-label="Transition area map">'+
+   '<rect x="64" y="34" width="224" height="150" rx="12" fill="none" stroke="var(--muted)" stroke-dasharray="5 4"/><text x="176" y="26" text-anchor="middle" class="pt2">Transition area (generic picture, not to scale)</text>'+
+   '<path d="M8 100L60 100" stroke="var(--swim)" stroke-width="3"/><path d="M52 94l8 6-8 6z" fill="var(--swim)"/><text x="8" y="90" class="pt2">Swim exit</text>'+
+   rk+'<text x="156" y="128" text-anchor="middle" class="pt2">bike racks by number</text>'+
+   '<rect x="74" y="70" width="14" height="22" rx="2" fill="#2F6BFF"/><rect x="74" y="148" width="14" height="22" rx="2" fill="#E5484D"/>'+
+   '<path d="M92 94L112 98L124 98L250 62" stroke="var(--swim)" stroke-width="2.6" fill="none" stroke-dasharray="6 3"/><path d="M244 56l10 5-8 7z" fill="var(--swim)"/>'+
+   '<path d="M286 150L190 130L100 156" stroke="var(--run)" stroke-width="2.6" fill="none" stroke-dasharray="6 3"/><path d="M104 150l-10 7 11 3z" fill="var(--run)"/>'+
+   cal(1,81,60)+cal(2,170,70)+cal(3,262,50)+cal(4,262,140)+cal(5,150,160)+cal(6,81,184)+
+   '<text x="330" y="52" text-anchor="end" class="pt2">Bike out</text><text x="330" y="152" text-anchor="end" class="pt2">Bike in</text><text x="60" y="203" class="pt2">Run out</text>'+
+   '</svg>';
+}
+var PB=[
+ {id:"s1",ttl:"Pick up your race packet",when:"Thursday Apr 22 · registration",pic:function(){
+   return '<div class="packet">'+[["bib","Bib number"],["band","Wristband"],["sticker","Sticker sheet"],["cap2","Swim cap"],["bagi","Backpack"],["chip","Timing chip (later)"]].map(function(x){ return '<div><span>'+ico(x[0])+'</span>'+x[1]+'</div>'; }).join("")+
+   '<div class="b3"><span class="dotb" style="background:#2F6BFF"></span><span class="dotb" style="background:#E5484D"></span><span class="dotb" style="background:#F2F5FB;border:1px solid var(--muted)"></span>3 bags: blue, red, white</div></div>'; },
+  note:"This comes from the Venice first-timer guide of an earlier year. Times and rules can change, so confirm them in the 2027 athlete guide. For a Saturday race, packet pickup is expected on Thursday and Friday.",
+  items:["Upload your documents online first (the guide names Dokeop)","Bring your passport or ID, the QR code from your race-week email, and your triathlon license","Check the packet against the picture above: bib, wristband, sticker sheet, swim cap, backpack, 3 bags","Put the wristband on and keep it on until your bike is back in your hands after the race","Check the start list: your name, age group and country are right","Read the back of the sticker sheet. It has the official sticker rules for this race","Go to the athlete briefing (it is in your Thursday plan)"]},
+ {id:"s2",ttl:"Put on your stickers",when:"Thursday night or Friday morning · at home",pic:function(){ return '<div class="pic">'+picBikeStickers()+picHelmetBags()+'</div>'+
+   '<ol class="lg"><li><span>1</span>Bike frame sticker: wrap it around the seat post under the saddle like a flag, so the number reads from both sides.</li><li><span>2</span>If your sheet has a stem sticker, it goes between the handlebars.</li><li><span>3</span>Helmet sticker: on the front of the helmet.</li><li><span>4</span>Bag stickers: on the number spot of each bag (blue, red and white).</li><li><span>5</span>Bib: it does not stick to anything. Clip it to a race belt and wear it on the run.</li></ol>'; },
+  note:"This was a full-distance IRONMAN video with 5 bags. Your 70.3 has 3 bags, so there are no orange or black special-needs bags. The sticker steps are the same.",
+  items:["Wipe off the seat post and remove any old race stickers from the bike","Frame sticker around the seat post, number visible from both sides. Do not cut or change it","Helmet sticker on the front of the helmet","Stick 2 or 3 stickers on each bag and write your number on it with a permanent marker too","Cover the bag stickers with clear tape so they stay on","Clip the bib on your race belt and try it on"]},
+ {id:"s3",ttl:"Pack the three bags",when:"Friday Apr 23 · before check-in",pic:function(){ return '<div class="bags3">'+
+   bagCard("#2F6BFF","Blue bag","Bike, hangs in transition",[["towel","Towel","dry your feet"],["socks","Socks"],["shoe","Bike shoes"],["glasses","Sunglasses"],["helmet","Helmet","buckle it before you touch the bike"]],"After the swim, your wetsuit and goggles go in here.")+
+   bagCard("#E5484D","Red bag","Run, hangs in transition",[["socks","Socks"],["shoe","Run shoes","laces loose or elastic"],["bib","Race belt with bib","clip it on first"],["cap","Cap or visor"],["gel","Gels or chews","for the run"]],"Your bike shoes and helmet go in here when you rack the bike.")+
+   bagCard("#DDE6F7","White bag","Street clothes, goes with you",[["shirt","Clothes you wear to the race"],["flip","Sandals or flip-flops"],["phone","Phone, wallet and keys","valuables go here"],["jacket","Warm clothes for after"],["towel","Dry towel"]],"Dropped before the swim. You collect it at the finish.")+'</div>'; },
+  note:"Number is the order you will use things, top item first. Lay all three bags out on the floor, check each item off, then pack. Nothing valuable goes in the blue or red bags, only in the white one.",
+  items:["Lay everything on the floor in three piles before packing","Blue bag: towel, socks, bike shoes, sunglasses, helmet","Red bag: socks, run shoes, race belt with bib, cap or visor, gels","White bag: street clothes, sandals, phone, wallet, keys, warm clothes for after, towel","Close the bags and check the number sticker is showing on each","Put your swim gear (wetsuit, goggles, cap) in the backpack for race morning"]},
+ {id:"s4",ttl:"Get the bike ready",when:"Friday Apr 23 · before check-in",pic:function(){ return '<div class="pic">'+picBikeSetup()+'</div>'+
+   '<ol class="lg"><li><span>1</span>Flat kit under the saddle: spare tube, CO2 and tire levers.</li><li><span>2</span>Race sticker on the seat post (from the last step).</li><li><span>3</span>Bottle on the frame, filled on race morning.</li><li><span>4</span>Gels taped or boxed on the top tube, ready to grab.</li><li><span>5</span>Bottle between the aero bars, if you use one.</li><li><span>6</span>Computer or watch mount. The guide says to carry the device yourself until race morning.</li></ol>'; },
+  note:"Your helmet does not stay on the bike. It lives in the blue bag. Check the tire pressure again on race morning, because it changes with the temperature.",
+  items:["Chain clean and lubed, gears shifting smoothly","Tires pumped, brakes working, wheels spin freely","Flat kit packed under the saddle","Nutrition and bottles ready (they can go on the bike Friday or race morning)","No watch, computer or valuables left on the bike during check-in","Pump and a small tool kit in the car for race morning"]},
+ {id:"s5",ttl:"Check in the bike and bags",when:"Friday Apr 23 · transition (the guide said 12:00 to 18:00)",pic:function(){ return '<div class="gate"><div class="gh">At the entrance the referees check</div><div class="gr"><span>1</span>You are wearing your helmet, and it has its sticker</div><div class="gr"><span>2</span>The bike has its sticker under the seat</div><div class="gr"><span>3</span>You have the blue and red bags, with your gear in them</div></div>'+
+   '<div class="pic">'+picTransition()+'</div><ol class="lg"><li><span>1</span>Blue bag on its hanger: <b>swim exit to bike</b></li><li><span>2</span>Your bike on the rack at your number</li><li><span>3</span>Bike out, where you leave on the bike</li><li><span>4</span>Bike in, where you return</li><li><span>5</span>Rack your bike at the same spot</li><li><span>6</span>Red bag on its hanger, then run out</li></ol>'; },
+  note:"The map is a generic picture. Use the transition walk-through to learn the real layout. Check the athlete guide for the exact locations of the swim exit, bike out, bike in and run out.",
+  items:["Arrive with your helmet on, bike, blue bag and red bag","Rack the bike on your number, hang the blue and red bags on their hangers","Collect your timing chip at the transition exit (the guide says so)","Walk the route in order: swim exit, blue bag, your bike, bike out, bike in, red bag, run out","Pick two landmarks near your bike and take a photo of your spot","Go home, eat a clean carb dinner, and be in bed by 9:00 PM"]},
+ {id:"s6",ttl:"Race morning, in order",when:"Saturday Apr 24 · before the swim",pic:function(){ return '<label class="f" for="st" style="margin-top:0">My swim start time</label><input class="in" id="st" type="time" data-f="startTime" value="'+esc(fv("startTime"))+'"><p class="note" style="margin:6px 0 4px">Enter your wave time and the times below fill in.</p><div id="tlbox">'+tlHtml()+'</div>'; },
+  note:"In the guide, transition was open from 5:30 to 7:00 and you wore the timing chip on your left ankle. Be done in transition before it closes, and check these times in the 2027 athlete guide.",
+  items:["Timing chip on your left ankle, wristband still on","Check tire pressure, put bottles and nutrition on the bike","Put your computer or watch on the bike and let it find satellites","Check the blue and red bags are on their hangers, closed, numbers showing","Wetsuit on, with anti-chafe on your neck and wrists","Street clothes into the white bag, and drop it in the white bags area","One gel 15 minutes before the start, then walk to your starting box"]},
+ {id:"s7",ttl:"During the race: T1 and T2",when:"Saturday Apr 24 · transition order",pic:function(){ return '<div class="flowc"><div class="flowh" style="--fc:var(--swim)">T1 · swim to bike</div>'+
+   ["Run out of the water with goggles up and the wetsuit pulled to your waist","Find your blue bag on its hanger","Sit down, dry your feet, then socks, bike shoes and sunglasses","Helmet on and buckled before you touch the bike","Wetsuit and goggles into the blue bag, bag back on its hanger","Run your bike to Bike Out and get on after the mount line"].map(function(t,i){ return '<div class="fs"><span>'+(i+1)+'</span>'+t+'</div>'; }).join("")+
+   '</div><div class="flowc"><div class="flowh" style="--fc:var(--run)">T2 · bike to run</div>'+
+   ["Get off before the dismount line and run your bike in","Rack it on your number","Take your helmet off only after the bike is racked","Grab the red bag: bike shoes and helmet go in it","Run shoes on, race belt with the bib in front, cap, gels","Red bag back on its hanger, then run out"].map(function(t,i){ return '<div class="fs"><span>'+(i+1)+'</span>'+t+'</div>'; }).join("")+'</div>'; },
+  note:"Details like where the wetsuit goes and where the bags are returned depend on the 2027 rules. Ask at the briefing and read the athlete guide.",
+  items:["Read the T1 and T2 steps above once the night before","Know where your blue and red bags hang from your Friday walk-through","Practice a fast shoe swap at home at least once"]},
+ {id:"s8",ttl:"After you finish",when:"Saturday Apr 24 · finish area",pic:function(){ return '<div class="packet after">'+[["bagi","Medal and finisher shirt"],["shirt","White bag: your clothes"],["band","Eat and drink"],["bib","Check your result"],["chip","Return the timing chip"],["bagi","Collect the bike and bags"]].map(function(x){ return '<div><span>'+ico(x[0])+'</span>'+x[1]+'</div>'; }).join("")+'</div>'; },
+  note:"From the guide: collect the medal, finisher shirt and white bag at the finish. To challenge a result, ask the head referee before 17:30. Then go to transition to check out your bike and return the timing chip.",
+  items:["Medal, finisher shirt and white bag","Eat a carb and protein meal within an hour","Go to transition: check out the bike, return the timing chip, pick up the blue and red bags","Give a friend or family member your bike check-out ticket in case you cannot go yourself","Walk easy, then rest at home"]}
+];
+function ckList(pre,items){ return '<div class="ckl">'+items.map(function(t,i){ var id=pre+"."+i, on=isCk(id); return '<button class="cl'+(on?' on':'')+'" data-ck="'+id+'" aria-pressed="'+on+'"><span class="box">'+ic("check")+'</span><span class="t">'+t+'</span></button>'; }).join("")+'</div>'; }
+function pbCount(){ var n=0,d=0; PB.forEach(function(s){ s.items.forEach(function(t,i){ n++; if(isCk("pb-"+s.id+"."+i)) d++; }); }); return {n:n,d:d}; }
+function playbookHtml(){
+  var tc=pbCount(), h='<div class="card pbhero"><div class="kick">Race weekend playbook</div><div class="pbh">Do these in order</div><p class="note" style="margin:4px 0 12px">Tap a step to see the picture, what to do and the checklist. '+tc.d+' of '+tc.n+' checked.</p>'+
+   '<div class="glance">'+[["Thu","22","Packet and briefing"],["Fri","23","Stickers, bags, check-in"],["Sat","24","Race day"],["After","","Finish and collect"]].map(function(x,i){ return '<div class="gl'+(i===2?' race':'')+'"><b>'+x[0]+'</b><span>'+x[1]+'</span><small>'+x[2]+'</small></div>'; }).join("")+'</div></div>';
+  PB.forEach(function(s,n){
+    var id="pb-"+s.id, d=0; s.items.forEach(function(t,i){ if(isCk(id+"."+i)) d++; });
+    h+='<details class="card fold pbs" data-g="'+id+'"'+(OPEN[id]?' open':'')+'><summary><span class="pbn">'+(n+1)+'</span><span class="pbt"><b>'+s.ttl+'</b><small>'+s.when+'</small></span><span class="mm">'+d+'/'+s.items.length+'</span></summary>'+
+      s.pic()+(s.note?'<p class="pbnote">'+s.note+'</p>':'')+'<div class="kick" style="margin:12px 0 2px">Check off as you go</div>'+ckList(id,s.items)+'</details>';
+  });
+  return h;
+}
+function rvBar(){ return '<div class="seg">'+[["play","Playbook"],["plan","Race plan"],["check","Checklists"]].map(function(x){ return '<button data-rv="'+x[0]+'"'+(RV===x[0]?' class="on"':'')+'>'+x[1]+'</button>'; }).join("")+'</div>'; }
 
 /* ===== workout figures: tiny stick-figure diagrams drawn from joint positions ===== */
 var FG={};
@@ -1414,6 +1584,7 @@ document.addEventListener("input",function(e){
 document.addEventListener("click",function(e){
   if(e.target.id==="gsheet"){ gClose(); return; }
   var t=e.target.closest("button"); if(!t) return;
+  if(t.dataset.rv){ RV=t.dataset.rv; renderRace(); window.scrollTo(0,0); return; }
   if(t.dataset.gd){ gSheet(t.dataset.gd); return; }
   if(t.dataset.gx){ gClose(); return; }
   if(t.dataset.gf){ GFILTER=t.dataset.gf; renderGuide(); return; }
